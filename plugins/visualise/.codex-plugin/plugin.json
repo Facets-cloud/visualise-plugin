@@ -1,6 +1,6 @@
 {
   "name": "visualise",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Have an interactive visual conversation on a live page; user clicks and messages return to the agent.",
   "author": {
     "name": "Facets Cloud"

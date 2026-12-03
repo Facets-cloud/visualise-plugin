@@ -15,6 +15,16 @@ class SkillTest(unittest.TestCase):
         self.assertNotIn('—', text)
         self.assertNotIn('document overviews', text)
 
+    def test_compact_reference_covers_components(self):
+        path = os.environ.get('A2UI_CATALOG')
+        if not path or not Path(path).is_file():
+            self.skipTest('Set A2UI_CATALOG to built catalog.json')
+        catalog = json.loads(Path(path).read_text())
+        reference = (SKILL / 'references/components.md').read_text()
+        for name in catalog['components']:
+            self.assertIn('`' + name + '`(', reference)
+        self.assertIn('references/components.md', (SKILL / 'SKILL.md').read_text())
+
     def test_catalog_covers_components(self):
         path = os.environ.get('A2UI_CATALOG')
         if not path or not Path(path).is_file():

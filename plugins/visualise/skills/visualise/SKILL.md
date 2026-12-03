@@ -1,6 +1,6 @@
 ---
 name: visualise
-description: Use when a live interactive visual conversation would help the user choose, provide input, follow progress, or explore results; clicks and messages return to the agent.
+description: Use to show things visually, compare, choose, or show dashboards or progress: opens a live local page in the user's browser that the agent keeps updating, with clicks and messages returned to the agent; not for publishing or sharing a link.
 ---
 # Visualise
 

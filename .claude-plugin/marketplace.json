@@ -11,7 +11,7 @@
     {
       "name": "visualise",
       "description": "Turn local Markdown into an offline, source-linked visual overview.",
-      "source": "./",
+      "source": "./plugins/visualise",
       "category": "productivity"
     }
   ]

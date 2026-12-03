@@ -1,0 +1,20 @@
+{
+  "name": "visualise",
+  "version": "0.2.0",
+  "description": "Turn local Markdown into an offline source-linked dashboard.",
+  "author": {
+    "name": "Facets Cloud"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Visualise",
+    "shortDescription": "Source-linked document dashboards",
+    "longDescription": "Visualise a local Markdown document as an interactive, source-linked overview.",
+    "developerName": "Facets Cloud",
+    "category": "Productivity",
+    "capabilities": [
+      "Instructions"
+    ]
+  },
+  "repository": "https://github.com/Facets-cloud/visualise-plugin"
+}

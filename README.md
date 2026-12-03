@@ -12,15 +12,15 @@ Markdown → Claude selects JSON → source checks → fixed renderer → local 
 Requires Claude Code and Python 3.9 or newer. Load this local checkout for a Claude Code session:
 
 ```sh
-claude --plugin-dir /path/to/doc-visualiser
+claude --plugin-dir /path/to/doc-visualiser/plugins/visualise
 ```
 
 In that session, run `/visualise:visualise /absolute/path/to/document.md`. You can specify an output path and ask it not to open a browser. The plugin writes a JSON proposal and an HTML view locally; the HTML works offline. The model provider may receive the source content during generation, so use only documents appropriate for that provider and keep sensitive output local.
 
-To render a proposal directly, use the version 1 JSON format in `skills/visualise/SKILL.md`:
+To render a proposal directly, use the version 1 JSON format in `plugins/visualise/skills/visualise/SKILL.md`:
 
 ```sh
-python3 bin/render.py /path/to/proposal.json /path/to/view.html
+python3 plugins/visualise/bin/render.py /path/to/proposal.json /path/to/view.html
 python3 -m unittest discover -s tests -v
 ```
 
@@ -33,3 +33,14 @@ These checks do **not** prove that a number is attached to the right subject, th
 ## Licence notes
 
 This plugin is released under the [MIT License](LICENSE), copyright 2026 Facets Cloud. The renderer uses the Python standard library and bundles no third-party runtime packages. Python itself is distributed under the Python Software Foundation licence; Claude Code and any source documents have their own terms.
+
+## Install from the marketplace
+
+```sh
+claude plugin marketplace add Facets-cloud/visualise-plugin
+claude plugin install visualise@visualise-plugin --scope user
+codex plugin marketplace add Facets-cloud/visualise-plugin
+codex plugin add visualise@visualise-plugin
+```
+
+For Codex, invoke the installed `visualise:visualise` skill in a new session.

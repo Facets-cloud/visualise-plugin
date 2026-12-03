@@ -1,6 +1,6 @@
 import json, subprocess, sys, tempfile, unittest
 from pathlib import Path
-CLI = Path(__file__).resolve().parents[1] / 'bin' / 'render.py'
+CLI = Path(__file__).resolve().parents[1] / 'plugins' / 'visualise' / 'bin' / 'render.py'
 class RendererTest(unittest.TestCase):
     def run_view(self, block, omissions="Overview"):
         with tempfile.TemporaryDirectory() as d:

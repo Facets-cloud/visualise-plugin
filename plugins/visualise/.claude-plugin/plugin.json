@@ -1,0 +1,5 @@
+{
+  "name": "visualise",
+  "version": "0.2.0",
+  "description": "Turn local Markdown into an offline, source-grounded visual summary."
+}

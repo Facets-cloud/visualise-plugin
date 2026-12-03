@@ -5,12 +5,12 @@
     "url": "https://github.com/Facets-cloud"
   },
   "metadata": {
-    "description": "Visualise local Markdown as a source-linked dashboard."
+    "description": "Interactive A2UI visualisations."
   },
   "plugins": [
     {
       "name": "visualise",
-      "description": "Turn local Markdown into an offline, source-linked visual overview.",
+      "description": "Show interactive A2UI visualisations and receive user actions.",
       "source": "./plugins/visualise",
       "category": "productivity"
     }

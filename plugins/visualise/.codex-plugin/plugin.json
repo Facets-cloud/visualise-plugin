@@ -1,15 +1,15 @@
 {
   "name": "visualise",
-  "version": "0.2.0",
-  "description": "Turn local Markdown into an offline source-linked dashboard.",
+  "version": "0.3.0",
+  "description": "Show rich interactive A2UI and receive user actions.",
   "author": {
     "name": "Facets Cloud"
   },
   "skills": "./skills/",
   "interface": {
     "displayName": "Visualise",
-    "shortDescription": "Source-linked document dashboards",
-    "longDescription": "Visualise a local Markdown document as an interactive, source-linked overview.",
+    "shortDescription": "Interactive A2UI visualisations",
+    "longDescription": "Show interactive visualisations and respond to user actions.",
     "developerName": "Facets Cloud",
     "category": "Productivity",
     "capabilities": [

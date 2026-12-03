@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+
+plugins/visualise/bin/a2ui-*

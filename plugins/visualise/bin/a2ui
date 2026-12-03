@@ -1,15 +1,16 @@
 #!/bin/sh
 set -eu
 fail() { echo "a2ui launcher: $*" >&2; exit 3; }
-if [ -n "${A2UI_BIN:-}" ]; then exec "$A2UI_BIN" "$@"; fi
 here=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
+version=$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$here/../.claude-plugin/plugin.json" | head -n 1)
+[ -n "$version" ] || fail 'cannot read plugin version'
+export A2UI_PLUGIN_VERSION="$version"
+if [ -n "${A2UI_BIN:-}" ]; then exec "$A2UI_BIN" "$@"; fi
 os=$(uname -s | tr '[:upper:]' '[:lower:]')
 case "$os" in darwin|linux) ;; *) fail "unsupported OS: $os";; esac
 case $(uname -m) in x86_64|amd64) arch=amd64;; arm64|aarch64) arch=arm64;; *) fail 'unsupported architecture';; esac
 asset="a2ui-$os-$arch"
 [ ! -x "$here/$asset" ] || exec "$here/$asset" "$@"
-version=$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$here/../.claude-plugin/plugin.json" | head -n 1)
-[ -n "$version" ] || fail 'cannot read plugin version'
 home=${A2UI_HOME:-"$HOME/.a2ui"}
 cache="$home/bin/a2ui-$version-$os-$arch"
 [ ! -x "$cache" ] || exec "$cache" "$@"

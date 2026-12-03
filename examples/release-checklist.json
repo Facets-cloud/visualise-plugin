@@ -1,0 +1,71 @@
+[
+  {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "release-checklist",
+      "catalogId": "https://facets.cloud/a2ui/catalogs/visualise/v1"
+    }
+  },
+  {
+    "version": "1.0",
+    "updateComponents": {
+      "surfaceId": "release-checklist",
+      "components": [
+        {
+          "id": "root",
+          "component": "Column",
+          "children": [
+            "heading",
+            "summary",
+            "progress",
+            "actions"
+          ]
+        },
+        {
+          "id": "heading",
+          "component": "Heading",
+          "text": "Release readiness"
+        },
+        {
+          "id": "summary",
+          "component": "Text",
+          "text": "Fictional release: tests and notes are ready. Deployment still requires confirmation in chat."
+        },
+        {
+          "id": "progress",
+          "component": "Progress",
+          "value": 75,
+          "label": "3 of 4 checks complete"
+        },
+        {
+          "id": "actions",
+          "component": "Row",
+          "children": [
+            "approve",
+            "review"
+          ]
+        },
+        {
+          "id": "approve",
+          "component": "Button",
+          "label": "Approve checklist",
+          "onClick": {
+            "event": {
+              "name": "approve_checklist"
+            }
+          }
+        },
+        {
+          "id": "review",
+          "component": "Button",
+          "label": "Review remaining check",
+          "onClick": {
+            "event": {
+              "name": "review_check"
+            }
+          }
+        }
+      ]
+    }
+  }
+]

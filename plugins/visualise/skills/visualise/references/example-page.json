@@ -1,0 +1,11 @@
+[
+  {"version":"1.0","createSurface":{"surfaceId":"plans","catalogId":"https://facets.cloud/a2ui/catalogs/visualise/v1"}},
+  {"version":"1.0","updateComponents":{"surfaceId":"plans","components":[
+    {"id":"root","component":"Column","children":["heading","comparison","actions"]},
+    {"id":"heading","component":"Heading","text":"Choose a plan"},
+    {"id":"comparison","component":"Text","text":"Plan A starts sooner with a smaller scope. Plan B takes longer and includes more features."},
+    {"id":"actions","component":"Row","children":["choose-a","choose-b"]},
+    {"id":"choose-a","component":"Button","label":"Choose Plan A","onClick":{"event":{"name":"choose_plan","context":{"plan":"A"}}}},
+    {"id":"choose-b","component":"Button","label":"Choose Plan B","onClick":{"event":{"name":"choose_plan","context":{"plan":"B"}}}}
+  ]}}
+]

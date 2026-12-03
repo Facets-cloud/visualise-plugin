@@ -1,0 +1,26 @@
+#!/bin/sh
+set -eu
+fail() { echo "a2ui launcher: $*" >&2; exit 3; }
+if [ -n "${A2UI_BIN:-}" ]; then exec "$A2UI_BIN" "$@"; fi
+here=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
+os=$(uname -s | tr '[:upper:]' '[:lower:]')
+case "$os" in darwin|linux) ;; *) fail "unsupported OS: $os";; esac
+case $(uname -m) in x86_64|amd64) arch=amd64;; arm64|aarch64) arch=arm64;; *) fail 'unsupported architecture';; esac
+asset="a2ui-$os-$arch"
+[ ! -x "$here/$asset" ] || exec "$here/$asset" "$@"
+version=$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$here/../.claude-plugin/plugin.json" | head -n 1)
+[ -n "$version" ] || fail 'cannot read plugin version'
+home=${A2UI_HOME:-"$HOME/.a2ui"}
+cache="$home/bin/a2ui-$version-$os-$arch"
+[ ! -x "$cache" ] || exec "$cache" "$@"
+mkdir -p "$home/bin" || fail 'cannot create cache directory'
+tmp=$(mktemp -d "$home/bin/.download.XXXXXX") || fail 'cannot create temporary directory'
+trap 'rm -rf "$tmp"' EXIT HUP INT TERM
+base=${A2UI_RELEASE_BASE:-"https://github.com/Facets-cloud/visualise-plugin/releases/download/v$version"}
+curl -fsSL "$base/$asset" -o "$tmp/$asset" && curl -fsSL "$base/checksums.txt" -o "$tmp/checksums.txt" || fail 'download failed'
+expected=$(awk -v name="$asset" '$2 == name || $2 == "*" name {print $1}' "$tmp/checksums.txt")
+[ -n "$expected" ] || fail 'checksum missing'
+if command -v sha256sum >/dev/null 2>&1; then actual=$(sha256sum "$tmp/$asset" | awk '{print $1}'); elif command -v shasum >/dev/null 2>&1; then actual=$(shasum -a 256 "$tmp/$asset" | awk '{print $1}'); else fail 'SHA-256 tool unavailable'; fi
+[ "$actual" = "$expected" ] || fail 'checksum mismatch'
+chmod 755 "$tmp/$asset" && mv "$tmp/$asset" "$cache" || fail 'cannot install binary'
+exec "$cache" "$@"

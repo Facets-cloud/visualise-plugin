@@ -5,12 +5,12 @@
     "url": "https://github.com/Facets-cloud"
   },
   "metadata": {
-    "description": "Visualise local Markdown as a source-linked dashboard."
+    "description": "Have an interactive visual conversation on a live page; user clicks and messages return to the agent."
   },
   "plugins": [
     {
       "name": "visualise",
-      "description": "Turn local Markdown into an offline, source-linked visual overview.",
+      "description": "Have an interactive visual conversation on a live page; user clicks and messages return to the agent.",
       "source": "./plugins/visualise",
       "category": "productivity"
     }

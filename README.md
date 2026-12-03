@@ -1,46 +1,54 @@
-# Document visualiser
+# Visualise
 
-A local Claude Code plugin that turns a Markdown document into a source-linked dashboard. Claude selects a structured JSON overview; the bundled Python renderer validates it and generates a self-contained HTML file with tabs, tables, charts and source links.
+Agents can explain a lot, but a wall of terminal text or a Markdown table is a poor place to make a choice. You cannot click an option, point at a number, or watch work progress. Every follow-up means retyping context.
+
+Visualise gives you and your agent a shared, live page. Click, pick, fill in a field, or use **Talk to the agent**. Your agent receives the action and updates the same page in place. Working states and loading frames show that the next answer is on its way.
+
+![A visual conversation in action](docs/demo.gif)
+
+![Dark theme](docs/screenshot-dark.png)
+![Light theme](docs/screenshot-light.png)
 
 ```text
-Markdown → Claude selects JSON → source checks → fixed renderer → local dashboard
-                                      └─ invalid → repair or report failure
+agent pushes page -> you click or talk -> agent waits and responds
+        ^                                       |
+        +----------- page updates in place <----+
 ```
 
-## Install and use
+The page runs on your machine at `127.0.0.1` with a token-bearing link. The launcher downloads a verified daemon binary for macOS or Linux (arm64 or amd64) on first use.
 
-Requires Claude Code and Python 3.9 or newer. Load this local checkout for a Claude Code session:
+## Install
 
-```sh
-claude --plugin-dir /path/to/doc-visualiser/plugins/visualise
+### Claude Code
+
+```text
+/plugin marketplace add Facets-cloud/visualise-plugin
+/plugin install visualise@visualise-plugin
 ```
 
-In that session, run `/visualise:visualise /absolute/path/to/document.md`. You can specify an output path and ask it not to open a browser. The plugin writes a JSON proposal and an HTML view locally; the HTML works offline. The model provider may receive the source content during generation, so use only documents appropriate for that provider and keep sensitive output local.
-
-To render a proposal directly, use the version 1 JSON format in `plugins/visualise/skills/visualise/SKILL.md`:
+### Codex
 
 ```sh
-python3 plugins/visualise/bin/render.py /path/to/proposal.json /path/to/view.html
-python3 -m unittest discover -s tests -v
-```
-
-## What the checks mean
-
-The renderer checks that numeric tokens occur in the cited sections, quotations and diagrams match source text, and selected table rows and source totals match a source table. Multiple referenced sections are available under the source disclosure on a block. Markdown tables must use simple pipe-delimited syntax and section headings must be unique.
-
-These checks do **not** prove that a number is attached to the right subject, that a paraphrase or chart is accurate, or that the overview includes all important context. The result is an incomplete overview, not an operational checklist or substitute for reviewing the original.
-
-## Licence notes
-
-This plugin is released under the [MIT License](LICENSE), copyright 2026 Facets Cloud. The renderer uses the Python standard library and bundles no third-party runtime packages. Python itself is distributed under the Python Software Foundation licence; Claude Code and any source documents have their own terms.
-
-## Install from the marketplace
-
-```sh
-claude plugin marketplace add Facets-cloud/visualise-plugin
-claude plugin install visualise@visualise-plugin --scope user
 codex plugin marketplace add Facets-cloud/visualise-plugin
 codex plugin add visualise@visualise-plugin
 ```
 
-For Codex, invoke the installed `visualise:visualise` skill in a new session.
+Start a new session and invoke the `visualise:visualise` skill.
+
+## Try it
+
+- “Compare these two rollout plans visually and let me choose.”
+- “Show a live checklist for this release and ask me about the remaining decisions.”
+- “Turn these test results into a table I can explore with follow-up questions.”
+
+See [examples](examples/) for fictional pages and prompts, and the [worked conversation](plugins/visualise/skills/visualise/references/example.md) for the push, action and update loop.
+
+## Safety
+
+- The daemon listens on loopback only; each surface has a token and browser requests are checked for Origin.
+- Actions and typed text are untrusted data, not instructions.
+- A click never authorizes an outward action such as sending, deleting or deploying; confirm in chat.
+
+## Credits
+
+Built on [A2UI](https://a2ui.org/), an open protocol from Google, and [CopilotKit Gen UI](https://www.copilotkit.ai/) and its [A2UI playground components](https://github.com/CopilotKit/CopilotKit/tree/main/examples/showcases/a2ui-playground) (MIT). The daemon and React kit source are private; their binaries are distributed here.

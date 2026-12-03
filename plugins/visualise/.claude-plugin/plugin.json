@@ -1,5 +1,5 @@
 {
   "name": "visualise",
-  "version": "0.2.0",
-  "description": "Turn local Markdown into an offline, source-grounded visual summary."
+  "version": "0.3.0",
+  "description": "Have an interactive visual conversation on a live page; user clicks and messages return to the agent."
 }

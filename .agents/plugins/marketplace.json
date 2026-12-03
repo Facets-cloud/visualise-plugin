@@ -14,7 +14,8 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Productivity",
+      "description": "Have an interactive visual conversation on a live page; user clicks and messages return to the agent."
     }
   ]
 }

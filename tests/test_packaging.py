@@ -11,8 +11,8 @@ class PackagingTest(unittest.TestCase):
         plugin=ROOT/'plugins/visualise'
         codex=json.loads((plugin/'.codex-plugin/plugin.json').read_text())
         claude=json.loads((plugin/'.claude-plugin/plugin.json').read_text())
-        self.assertEqual(codex['version'],'0.2.0'); self.assertEqual(claude['version'],'0.2.0')
+        self.assertEqual(codex['version'],'0.3.0'); self.assertEqual(claude['version'],'0.3.0')
         self.assertEqual(codex['skills'],'./skills/')
         self.assertEqual(codex_market['plugins'][0]['source']['path'],'./plugins/visualise')
         self.assertEqual(claude_market['plugins'][0]['source'],'./plugins/visualise')
-        self.assertTrue((plugin/'skills/visualise/SKILL.md').is_file()); self.assertTrue((plugin/'bin/render.py').is_file())
+        self.assertTrue((plugin/'skills/visualise/SKILL.md').is_file()); self.assertFalse((plugin/'bin/render.py').exists()); self.assertTrue((plugin/'bin/a2ui').is_file()); self.assertTrue((plugin/'bin/a2ui').stat().st_mode & 0o111)

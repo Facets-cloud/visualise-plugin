@@ -1,15 +1,15 @@
 {
   "name": "visualise",
-  "version": "0.2.0",
-  "description": "Turn local Markdown into an offline source-linked dashboard.",
+  "version": "0.3.0",
+  "description": "Have an interactive visual conversation on a live page; user clicks and messages return to the agent.",
   "author": {
     "name": "Facets Cloud"
   },
   "skills": "./skills/",
   "interface": {
     "displayName": "Visualise",
-    "shortDescription": "Source-linked document dashboards",
-    "longDescription": "Visualise a local Markdown document as an interactive, source-linked overview.",
+    "shortDescription": "Interactive visual conversation",
+    "longDescription": "Have an interactive visual conversation on a live page; user clicks and messages return to the agent.",
     "developerName": "Facets Cloud",
     "category": "Productivity",
     "capabilities": [

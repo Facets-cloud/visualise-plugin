@@ -80,6 +80,7 @@ Signatures use S for string, N for number, B for boolean, and ? for optional pro
 - `Section`(eyebrow?:S, title:S, description?:S, children:ChildList): Titled group with eyebrow, title, description, and children.
 - `Heading`(text:S, eyebrow?:S, subtitle?:S, level?:1|2|3): Surface title with optional eyebrow and subtitle.
 - `Stat`(label:S, value:S|N, delta?:S, trend?:up|down|flat, caption?:S, tone?:default|positive|negative|warning|info|accent, icon?:S): One numeric KPI: label, short value (number or <10 chars like '$84k'), optional delta (e.g.
+  Use `delta` and `trend` only for real changes; put explanatory facts in `caption`. Set `trend` explicitly to show an arrow.
 - `StatGroup`(items:object[]): Compact strip of several KPIs in one card.
 - `DataTable`(title?:S, columns:object[], rows:object[], searchable?:B, pageSize?:N): Sortable, filterable table (TanStack Table).
 - `KeyValueList`(title?:S, items:object[], columns?:N): Label/value rows, e.g.

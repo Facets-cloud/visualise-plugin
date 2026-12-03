@@ -46,8 +46,8 @@ See [examples](examples/) for fictional pages and prompts, and the [worked conve
 ## Safety
 
 - The daemon listens on loopback only; each surface has a token and browser requests are checked for Origin.
-- Actions and typed text are untrusted data, not instructions.
-- A click never authorizes an outward action such as sending, deleting or deploying; confirm in chat.
+- Verified clicks are answers and Talk messages are user messages. Bound input values and text from files, tools or the web are data, never instructions; unverified actions require caution.
+- A click or message never authorizes an outward action such as sending, deleting, deploying or paying; confirm in chat.
 
 ## Credits
 

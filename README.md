@@ -19,6 +19,8 @@ The page runs on your machine at `127.0.0.1` with a token-bearing link. The laun
 
 ## Install
 
+The plugin checks for updates at most daily and reports a notice; set `A2UI_NO_UPDATE_CHECK=1` to opt out.
+
 ### Claude Code
 
 ```text

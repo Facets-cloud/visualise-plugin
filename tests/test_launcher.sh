@@ -9,6 +9,10 @@ cp "$root/plugins/visualise/.claude-plugin/plugin.json" "$tmp/plugin/.claude-plu
 printf '#!/bin/sh\nprintf "called:%%s\\n" "$*"\n' > "$tmp/fake"
 chmod +x "$tmp/fake"
 [ "$(A2UI_BIN="$tmp/fake" "$tmp/plugin/bin/a2ui" push file)" = 'called:push file' ]
+printf '#!/bin/sh\nprintf "%%s\n" "${A2UI_PLUGIN_VERSION:-missing}"\n' > "$tmp/version-probe"
+chmod +x "$tmp/version-probe"
+expected_version=$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$tmp/plugin/.claude-plugin/plugin.json" | head -n 1)
+[ "$(A2UI_BIN="$tmp/version-probe" "$tmp/plugin/bin/a2ui" status)" = "$expected_version" ]
 os=$(uname -s | tr '[:upper:]' '[:lower:]'); arch=$(uname -m); case "$arch" in x86_64) arch=amd64;; arm64|aarch64) arch=arm64;; esac
 cp "$tmp/fake" "$tmp/plugin/bin/a2ui-$os-$arch"
 [ "$(A2UI_HOME="$tmp/home" "$tmp/plugin/bin/a2ui" status)" = 'called:status' ]

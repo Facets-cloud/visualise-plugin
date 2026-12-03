@@ -15,6 +15,21 @@ class SkillTest(unittest.TestCase):
         self.assertNotIn('—', text)
         self.assertNotIn('document overviews', text)
 
+    def test_inline_skeleton_exposes_pending_sections(self):
+        text = (SKILL / 'SKILL.md').read_text()
+        self.assertIn('```json\n', text, 'skill must provide an inline skeleton')
+        snippet = text.split('```json\n', 1)[1].split('\n```', 1)[0]
+        operations = json.loads(snippet)
+        self.assertLess(len(snippet.splitlines()), 15)
+        self.assertIn('createSurface', operations[0])
+        components = operations[1]['updateComponents']['components']
+        by_id = {component['id']: component for component in components}
+        self.assertEqual(by_id['root']['component'], 'Column')
+        self.assertTrue(any(c['component'] == 'Heading' for c in components))
+        sections = [c for c in components if c['component'] == 'Section']
+        self.assertTrue(sections)
+        self.assertTrue(all(any(child not in by_id for child in section['children']) for section in sections))
+
     def test_compact_reference_covers_components(self):
         path = os.environ.get('A2UI_CATALOG')
         if not path or not Path(path).is_file():

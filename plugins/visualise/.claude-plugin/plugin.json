@@ -1,5 +1,5 @@
 {
   "name": "visualise",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Have an interactive visual conversation on a live page; user clicks and messages return to the agent."
 }

@@ -13,6 +13,7 @@ class SkillTest(unittest.TestCase):
         for term in ('a2ui push', 'a2ui wait', '--after', 'a2ui update', 'a2ui stop', 'untrusted'):
             self.assertIn(term, text)
         self.assertNotIn('—', text)
+        self.assertNotIn('document overviews', text)
 
     def test_catalog_covers_components(self):
         path = os.environ.get('A2UI_CATALOG')

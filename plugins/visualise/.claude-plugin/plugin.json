@@ -1,5 +1,5 @@
 {
   "name": "visualise",
   "version": "0.3.0",
-  "description": "Show rich interactive A2UI and receive user actions."
+  "description": "Have an interactive visual conversation on a live page; user clicks and messages return to the agent."
 }

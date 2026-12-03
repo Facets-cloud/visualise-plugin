@@ -527,7 +527,7 @@ Example component shape: `{"id":"example","component":"Tabs"}` (add the props ne
 
 ## Title
 
-A heading in a Card or next to another component; a heading alone is markdown. Size "2xl" at most once per surface, "lg" for sections. "sm" is an h4, "md"/"lg" an h3 (default "md"), "xl" and up an h2. Bold unless strong is false.
+A heading for a section or panel
 
 **Props**
 
@@ -548,7 +548,7 @@ Example component shape: `{"id":"example","component":"Title"}` (add the props n
 
 ## Text
 
-Body text in a Card or next to another component; a paragraph alone is markdown outside the fence. Color "default" or "secondary". `text` takes inline markdown (**bold**, *italic*, ~~strike~~, ++underline++, `code`, [link](url)). `children` ids render inline after it, e.g. a Badge.
+Body text; use Markdown for formatted paragraphs
 
 **Props**
 
@@ -700,7 +700,7 @@ Example component shape: `{"id":"example","component":"Code"}` (add the props ne
 
 ## Markdown
 
-A block of GitHub-flavored markdown. Use it only next to other components, for example in a table cell or next to a chart. Markdown alone goes outside the fence.
+GitHub-flavored markdown for formatted prose, lists and links
 
 **Props**
 

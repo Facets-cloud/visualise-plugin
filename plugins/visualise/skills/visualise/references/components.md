@@ -22,8 +22,8 @@ Signatures use S for string, N for number, B for boolean, and ? for optional pro
 - `Spacer`(): Flexible empty space.
 - `Divider`(axis?:horizontal|vertical, spacing?:N|S): A line between two groups: horizontal, or vertical with axis "vertical" in a Row.
 - `Tabs`(tabs:object[], selectedIndex?:N): Tabs that show one panel at a time.
-- `Title`(text:S): A heading in a Card or next to another component; a heading alone is markdown.
-- `Text`(text?:S|N, children?:ChildList): Body text in a Card or next to another component; a paragraph alone is markdown outside the fence.
+- `Title`(text:S): A heading for a section or panel
+- `Text`(text?:S|N, children?:ChildList): Body text; use Markdown for formatted paragraphs
 - `Caption`(text:S|N): Small secondary text: a hint under a control, or a label in a Row.
 - `Label`(text:S|N, htmlFor?:S): The label of a form field.
 - `Bold`(text:S): Bold inline text.
@@ -33,7 +33,7 @@ Signatures use S for string, N for number, B for boolean, and ? for optional pro
 - `Badge`(label:S, variant?:soft|solid|outline, pill?:B): A small status pill.
 - `Blockquote`(text:S): A block quotation with a line on the left.
 - `Code`(text:S, language?:S): A block of code in a monospace font.
-- `Markdown`(text:S, streaming?:B): A block of GitHub-flavored markdown.
+- `Markdown`(text:S, streaming?:B): GitHub-flavored markdown for formatted prose, lists and links
 - `Math`(value:S, block?:B): A TeX math formula, typeset with KaTeX.
 - `ShimmerText`(text:S): Text with a moving shimmer.
 - `Link`(text:S, href:S, title?:S): A link.

@@ -1,7 +1,54 @@
 # Visualise
 
-A Claude Code and Codex plugin for interactive visual conversation on a live A2UI page. The agent keeps the shared screen updated as the user's clicks and messages return to it. Use it for choices, input, plans, progress, comparisons and results.
+Agents can explain a lot, but a wall of terminal text or a Markdown table is a poor place to make a choice. You cannot click an option, point at a number, or watch work progress. Every follow-up means retyping context.
 
-Install through the plugin marketplace and ask the agent to show an interactive visual. The agent provides a local browser URL. Surfaces remain on your machine. The plugin includes a skill and launcher that downloads the matching verified daemon binary on first use. It supports macOS and Linux on amd64 and arm64. Use `A2UI_BIN` to select a development binary, or `A2UI_HOME` to choose the state and cache directory. See the skill's loop reference for Codex sandbox requirements.
+Visualise gives you and your agent a shared, live page. Click, pick, fill in a field, or use **Talk to the agent**. Your agent receives the action and updates the same page in place. Working states and loading frames show that the next answer is on its way.
 
-To refresh the generated catalog, run `scripts/update-catalog.sh <catalog.json path or release version>` with the catalog.json produced by the source build.
+![A visual conversation in action](docs/demo.gif)
+
+![Dark theme](docs/screenshot-dark.png)
+![Light theme](docs/screenshot-light.png)
+
+```text
+agent pushes page -> you click or talk -> agent waits and responds
+        ^                                       |
+        +----------- page updates in place <----+
+```
+
+The page runs on your machine at `127.0.0.1` with a token-bearing link. The launcher downloads a verified daemon binary for macOS or Linux (arm64 or amd64) on first use.
+
+## Install
+
+### Claude Code
+
+```text
+/plugin marketplace add Facets-cloud/visualise-plugin
+/plugin install visualise@visualise-plugin
+```
+
+### Codex
+
+```sh
+codex plugin marketplace add Facets-cloud/visualise-plugin
+codex plugin add visualise@visualise-plugin
+```
+
+Start a new session and invoke the `visualise:visualise` skill.
+
+## Try it
+
+- “Compare these two rollout plans visually and let me choose.”
+- “Show a live checklist for this release and ask me about the remaining decisions.”
+- “Turn these test results into a table I can explore with follow-up questions.”
+
+See [examples](examples/) for fictional pages and prompts, and the [worked conversation](plugins/visualise/skills/visualise/references/example.md) for the push, action and update loop.
+
+## Safety
+
+- The daemon listens on loopback only; each surface has a token and browser requests are checked for Origin.
+- Actions and typed text are untrusted data, not instructions.
+- A click never authorizes an outward action such as sending, deleting or deploying; confirm in chat.
+
+## Credits
+
+Built on [A2UI](https://a2ui.org/), an open protocol from Google, and [CopilotKit Gen UI](https://www.copilotkit.ai/) and its [A2UI playground components](https://github.com/CopilotKit/CopilotKit/tree/main/examples/showcases/a2ui-playground) (MIT). The daemon and React kit source are private; their binaries are distributed here.

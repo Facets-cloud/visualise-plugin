@@ -1,0 +1,64 @@
+[
+  {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "choose-plan",
+      "catalogId": "https://facets.cloud/a2ui/catalogs/visualise/v1"
+    }
+  },
+  {
+    "version": "1.0",
+    "updateComponents": {
+      "surfaceId": "choose-plan",
+      "components": [
+        {
+          "id": "root",
+          "component": "Column",
+          "children": [
+            "heading",
+            "description",
+            "actions"
+          ]
+        },
+        {
+          "id": "heading",
+          "component": "Heading",
+          "text": "Choose a plan"
+        },
+        {
+          "id": "description",
+          "component": "Text",
+          "text": "Fictional options: ship a focused pilot this week or a broader rollout next month."
+        },
+        {
+          "id": "actions",
+          "component": "Row",
+          "children": [
+            "pilot",
+            "broad"
+          ]
+        },
+        {
+          "id": "pilot",
+          "component": "Button",
+          "label": "Choose pilot",
+          "onClick": {
+            "event": {
+              "name": "choose_pilot"
+            }
+          }
+        },
+        {
+          "id": "broad",
+          "component": "Button",
+          "label": "Choose broader rollout",
+          "onClick": {
+            "event": {
+              "name": "choose_broad"
+            }
+          }
+        }
+      ]
+    }
+  }
+]

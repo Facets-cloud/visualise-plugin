@@ -21,7 +21,7 @@ Read `references/components.md` only. Before researching, reading other referenc
 ]
 ```
 
-Use the bundled `bin/a2ui` launcher (Claude Code: `${CLAUDE_PLUGIN_ROOT}/bin/a2ui`; Codex: resolve relative to this skill directory); commands here use `a2ui` as shorthand. Use unique IDs; IDs starting `a2ui.` are reserved. After pushing, repeat this loop for each section, most important first: write ONE section, immediately run `a2ui update <id> section.json --json`, then write the next section. Never batch sections into one update or write all sections before sending; check `pending` after each update. Adapt this one-section payload to fill `section-content`: Consult `references/catalog.md` for exact schemas, `references/example.md` for a worked interaction, and `references/loop.md` for Codex and sandbox details only after the skeleton is pushed.
+Use the bundled `bin/a2ui` launcher (Claude Code: `${CLAUDE_PLUGIN_ROOT}/bin/a2ui`; Codex: resolve relative to this skill directory); commands here use `a2ui` as shorthand. Use unique IDs; IDs starting `a2ui.` are reserved. After pushing, repeat this loop for each section, most important first: write ONE section, immediately run `a2ui update <id> section.json --json`, then write the next section. Never batch sections into one update or write all sections before sending; check `pending` after each update. Consult `references/catalog.md` for exact schemas, `references/example.md` for a worked interaction, and `references/loop.md` for Codex and sandbox details only after the skeleton is pushed. Adapt this one-section payload to fill `section-content`:
 
 ```json
 [{"version":"1.0","updateComponents":{"surfaceId":"page","components":[

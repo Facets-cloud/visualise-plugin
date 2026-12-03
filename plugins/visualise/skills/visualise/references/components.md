@@ -1,0 +1,110 @@
+# Components
+
+Catalog ID: `https://facets.cloud/a2ui/catalogs/visualise/v1`
+
+FORMAT: Use an array of A2UI 1.0 operations. Put root first in the flat component list, with unique IDs and child IDs as references. Use {"@path":"/value"} for bindings and {"event":{"name":"action"}} for actions.
+
+DESIGN: Use focused layouts, clear labels, and components suited to the data. Provide sources for consequential facts.
+
+Signatures use S for string, N for number, B for boolean, and ? for optional props. See catalog.md for exact schemas.
+
+- `Box`(children?:ChildList, onVisible?:Action, role?:S): A flex container.
+- `Column`(children?:ChildList, onVisible?:Action, role?:S): A vertical flex container.
+- `Row`(children?:ChildList, onVisible?:Action, role?:S): A horizontal flex container.
+- `Grid`(children?:ChildList, columns?:N|S, minChildWidth?:N|S, rows?:N|S, onVisible?:Action, role?:S): A CSS grid container.
+- `GridItem`(children?:ChildList, span?:N, rowSpan?:N, onVisible?:Action, role?:S): A cell of a Grid, with an optional span.
+- `Card`(children?:ChildList, child?:ComponentId, variant?:default|outline|section|soft|elevated|transparent, onVisible?:Action, role?:S, shadowStyle?:none|sm|md): A bordered panel, only for an interactive panel (controls, a form, a configurator); tables, charts and text need none.
+- `Flow`(children?:ChildList, columns?:N, rows?:N, layout?:pack|fixed, onVisible?:Action, role?:S): A masonry-like grid that packs cells of different sizes.
+- `FlowItem`(children?:ChildList, span?:N, rowSpan?:N, aspectMode?:soft|fixed, onVisible?:Action, role?:S): A cell of a Flow, with an optional span.
+- `Carousel`(children?:ChildList, activeIndex?:N, label?:S, visibleItems?:N, showArrows?:B, previousLabel?:S, nextLabel?:S, snap?:none|proximity|mandatory, snapAlign?:start|center|end, onVisible?:Action, role?:S): A horizontally scrolling row that snaps to its CarouselItem or CarouselMediaItem children, with arrows.
+- `CarouselItem`(children?:ChildList, onVisible?:Action, role?:S): A slide of a Carousel.
+- `CarouselMediaItem`(url:S, children?:ChildList, onClick?:Action, description?:S, href?:S, lightbox?:B, onVisible?:Action, role?:S): A Carousel slide: an image with its children (a Caption, a Text) under it.
+- `Spacer`(): Flexible empty space.
+- `Divider`(axis?:horizontal|vertical, spacing?:N|S): A line between two groups: horizontal, or vertical with axis "vertical" in a Row.
+- `Tabs`(tabs:object[], selectedIndex?:N): Tabs that show one panel at a time.
+- `Title`(text:S): A heading in a Card or next to another component; a heading alone is markdown.
+- `Text`(text?:S|N, children?:ChildList): Body text in a Card or next to another component; a paragraph alone is markdown outside the fence.
+- `Caption`(text:S|N): Small secondary text: a hint under a control, or a label in a Row.
+- `Label`(text:S|N, htmlFor?:S): The label of a form field.
+- `Bold`(text:S): Bold inline text.
+- `Italic`(text:S): Italic inline text.
+- `Underline`(text:S): Underlined inline text.
+- `Strikethrough`(text:S): Struck-through inline text.
+- `Badge`(label:S, variant?:soft|solid|outline, pill?:B): A small status pill.
+- `Blockquote`(text:S): A block quotation with a line on the left.
+- `Code`(text:S, language?:S): A block of code in a monospace font.
+- `Markdown`(text:S, streaming?:B): A block of GitHub-flavored markdown.
+- `Math`(value:S, block?:B): A TeX math formula, typeset with KaTeX.
+- `ShimmerText`(text:S): Text with a moving shimmer.
+- `Link`(text:S, href:S, title?:S): A link.
+- `Tooltip`(trigger?:ComponentId, content?:ComponentId): Shows `content` when the user points at or focuses `trigger`.
+- `Button`(label?:S, onClick?:Action, checks?:object[], text?:S, variant?:default|primary|soft|borderless, block?:B, disabled?:B, loading?:B, submit?:B, icon?:S, uniform?:B, href?:S, copy?:S, child?:ComponentId, children?:ChildList, pill?:B): Sends its onClick event; with href it opens the URL, with copy it copies the text.
+- `Pressable`(children?:ChildList, onClick?:Action, href?:S, disabled?:B, tooltip?:S, ariaPressed?:B, onVisible?:Action, role?:S, hoverBackground?:S, insetBorder?:B): A layout container that the user can click or press with Enter or Space.
+- `Form`(children?:ChildList, onSubmit?:Action, label?:S, role?:S): A layout container that is a form.
+- `TextField`(label?:S, value?:S|N, checks?:object[], placeholder?:S, variant?:shortText|longText|number|obscured|email|url|tel, name?:S, required?:B, disabled?:B, invalid?:B, autoSelect?:B, mask?:S, pill?:B): A text input, single-line unless variant is "longText".
+- `TextArea`(label?:S, value?:S, checks?:object[], placeholder?:S, rows?:N, maxRows?:N, autoResize?:B, name?:S, required?:B, disabled?:B, invalid?:B): A multi-line text input.
+- `Select`(label?:S, options?:S|object[], value?:S, checks?:object[], placeholder?:S, name?:S, required?:B, disabled?:B, clearable?:B, clearLabel?:S, searchable?:B, icon?:S, block?:B, pill?:B): A dropdown list of options.
+- `CheckBox`(label?:S, value?:B, checks?:object[], name?:S, disabled?:B, required?:B, shape?:round|square): A checkbox with a label.
+- `Radio`(label?:S, value?:S, disabled?:B, required?:B): One radio button.
+- `RadioGroup`(label?:S, options?:S|object[], value?:S, checks?:object[], name?:S, variant?:list|pills|cards, disabled?:B, required?:B): A group of radio buttons.
+- `Slider`(label?:S, value?:N, min?:N, max?:N, checks?:object[], step?:N, steps?:N, unit?:S, marks?:object[], sliderStyle?:continuous|discrete, disabled?:B, name?:S): A range slider for a number between min and max.
+- `SegmentedControl`(label?:S, options?:S|object[], value?:S, checks?:object[], block?:B, variant?:solid|soft|outline|ghost, disabled?:B, pill?:B): A row of segments.
+- `ChoicePicker`(label?:S, options?:S|object[], value?:S[], checks?:object[], variant?:multipleSelection|mutuallyExclusive, displayStyle?:checkbox|chips, filterable?:B, disabled?:B, required?:B): Options as checkboxes or chips: pick one, or several with variant "multipleSelection".
+- `DateTimeInput`(label?:S, value?:S, checks?:object[], enableDate?:B, enableTime?:B, timeStep?:N, min?:S, max?:S, placeholder?:S, disabled?:B, required?:B, clearable?:B, block?:B): A date picker, a time picker with enableTime, or both.
+- `PulseIndicator`(label?:S, pulseColor?:S, duration?:N, endScale?:N, startOpacity?:N): A small dot that pulses, for example next to the text "Live".
+- `FlashcardFlip`(front?:S, back?:S, hint?:S): A card that shows the front text.
+- `Popover`(children?:ChildList, open?:B, showOnHover?:B, hoverOpenDelay?:N): A small overlay: exactly two children, one PopoverTrigger then one PopoverContent.
+- `PopoverTrigger`(children?:ChildList, block?:B): The trigger of a Popover.
+- `PopoverContent`(children?:ChildList, side?:top|bottom|left|right, sideOffset?:N): The body of a Popover.
+- `Modal`(trigger?:ComponentId, content?:ComponentId, title?:S, open?:B): A dialog over the page.
+- `Table`(columns?:S|object[], rows?:?[][], children?:ChildList, caption?:S, columnSizing?:auto|equal, dividers?:B, stickyHeader?:B, emptyLabel?:S, cellComponents?:ChildList): A data table, in a plain Column, not a Card.
+- `TableSection`(children?:ChildList, header?:B, rowDivider?:B): A group of TableRow children in a Table.
+- `TableRow`(children?:ChildList, label?:S, header?:B, labelColSpan?:N): A row of a Table.
+- `TableCell`(text?:S|N, children?:ChildList, header?:B, vAlign?:start|center|end, colSpan?:N, rowSpan?:N): A cell of a TableRow.
+- `List`(items?:S|object[], children?:ChildList, action?:Action, marker?:bullet|number|rich|none, connector?:none|solid, start?:N, maxMarkerSize?:N): A list in a Card or next to another component; a plain list of text is markdown.
+- `ListItem`(label?:S, value?:S|N, action?:Action, children?:ChildList, description?:S, icon?:S, marker?:S, markerSize?:N, disabled?:B): An item of a List, with a label, a value on the right, a description, an icon and children.
+- `Chart`(data?:object[], xKey?:S, series?:S|object[], chartType?:bar|line|area|scatter|pie|donut, stacked?:B, layout?:vertical|horizontal, yAxis?:object, showDots?:B, barRadius?:N, innerRadius?:N|S, outerRadius?:N|S, startAngle?:N, endAngle?:N, cornerRadius?:N, paddingAngle?:N, showLabelLines?:B, showLegend?:B, showGrid?:B, showTooltip?:B, showValueLabels?:B, format?:number|currency|percent, currency?:S, title?:S): A bar, line, area, scatter, pie or donut chart.
+- `Map`(markers?:object[], selected?:S, route?:B, zoom?:N, center?:object): A map with markers; with "route" a line connects them in order.
+- `Image`(url:S, description?:S, onOverlayClick?:Action, variant?:icon|avatar|smallFeature|mediumFeature|largeFeature|header, fit?:cover|contain|fill|none|scaleDown, frame?:B, position?:S, hideOnFailure?:B, fallback?:S, hoverZoom?:B, lightbox?:B, actionOverlay?:object): An image from a URL.
+- `Icon`(name:S|object, label?:S, strokeWeight?:normal|medium|semibold|bold): A Lucide icon by kebab-case name (for example "arrow-right"), or an A2UI icon name (for example "arrowBack").
+- `Favicon`(url:S, alt?:S, frame?:B): The favicon of the site at a URL.
+- `Svg`(paths?:object[], viewBox?:S, label?:S, fill?:S, stroke?:S, strokeWidth?:N, strokeLinecap?:butt|round|square, strokeLinejoin?:miter|round|bevel, preserveAspectRatio?:S, circles?:object[], rects?:object[], lines?:object[], texts?:object[]): A vector drawing from primitive shapes (paths, circles, rects, lines, texts).
+- `Video`(url:S, title?:S, captions?:object[], posterUrl?:S): A video file URL (optional captions) or a YouTube link, privacy-enhanced: the poster shows until play.
+- `AudioPlayer`(url:S, description?:S): An audio player for an audio file URL, with the description above it.
+- `HtmlView`(html:S, title?:S): Raw HTML in a fully sandboxed iframe: no scripts, no same-origin access.
+- `LinkCard`(href:S, title:S, onClick?:Action, description?:S, image?:S, domain?:S, favicon?:B): A preview of a URL: favicon and domain, title, description, thumbnail.
+- `Citation`(index?:N, title?:S, url?:S, label?:S, snippet?:S, source?:S): An inline source marker ([1]) showing title, snippet and link on hover or click.
+- `FollowUp`(items?:S|object[], onFollowUp?:Action, title?:S): Suggested next prompts as pills; a click sends the pill's message as the user's next turn, no event needed.
+- `EntityCard`(title:S, actions?:object[], onAction?:Action, onClick?:Action, subtitle?:S, description?:S, image?:S, imageAspectRatio?:S, meta?:S, badge?:object, rating?:N, ratingCount?:N, href?:S, layout?:vertical|horizontal): A card for one product, place, person or listing: image, title, subtitle, description, a price or meta line, badge, rating and up to three buttons.
+- `ImageGrid`(images?:object[], columns?:N, layout?:grid|bento): A gallery of images in a grid.
+- `Section`(eyebrow?:S, title:S, description?:S, children:ChildList): Titled group with eyebrow, title, description, and children.
+- `Heading`(text:S, eyebrow?:S, subtitle?:S, level?:1|2|3): Surface title with optional eyebrow and subtitle.
+- `Stat`(label:S, value:S|N, delta?:S, trend?:up|down|flat, caption?:S, tone?:default|positive|negative|warning|info|accent, icon?:S): One numeric KPI: label, short value (number or <10 chars like '$84k'), optional delta (e.g.
+- `StatGroup`(items:object[]): Compact strip of several KPIs in one card.
+- `DataTable`(title?:S, columns:object[], rows:object[], searchable?:B, pageSize?:N): Sortable, filterable table (TanStack Table).
+- `KeyValueList`(title?:S, items:object[], columns?:N): Label/value rows, e.g.
+- `Timeline`(items:object[]): Vertical timeline of dated events or steps with status.
+- `Progress`(label?:S, value:N, caption?:S, tone?:default|positive|negative|warning|info|accent): Labelled progress bar, value 0-100: goals, budgets used, completion, coverage.
+- `RadialProgress`(label?:S, value:N, display?:S, tone?:default|positive|negative|warning|info|accent): Ring with centered value, value 0-100: a single score or percent complete.
+- `Gauge`(title?:S, value:N, min?:N, max?:N, label?:S, format?:number|currency|percent|compact): Half-ring gauge for a single value within min..max (score, utilization).
+- `TagList`(tags:S[], tone?:default|positive|negative|warning|info|accent): Wrapping list of tags/chips.
+- `ComparisonTable`(title?:S, options:S[], rows:object[]): Feature matrix comparing options side by side.
+- `Callout`(title?:S, text:S, icon?:S, actionLabel?:S, onAction?:Action): Highlighted tip or note with optional emoji/icon and a call to action.
+- `Alert`(title:S, message?:S, tone?:info|success|warning|error): Inline alert with icon, title and message.
+- `EmptyState`(title:S, description?:S, icon?:S, actionLabel?:S, onAction?:Action): Empty or zero-results state with icon, title, hint and optional action: no matches, nothing scheduled, inbox zero.
+- `CodeBlock`(code:S, language?:S, filename?:S): Syntax-colored code with language label and copy button.
+- `Quote`(text:S, author?:S, role?:S): Pull quote with attribution: testimonial, review, reviewer comment.
+- `LineChart`(title?:S, subtitle?:S, format?:number|currency|percent|compact, unit?:S, data:object[], curve?:B): Trend over ordered x.
+- `AreaChart`(title?:S, subtitle?:S, format?:number|currency|percent|compact, unit?:S, data:object[], stacked?:B): Filled trend for volumes or cumulative totals (traffic, signups); series stack.
+- `BarChart`(title?:S, subtitle?:S, format?:number|currency|percent|compact, unit?:S, data:object[], stacked?:B, horizontal?:B): Compare categories.
+- `PieChart`(title?:S, subtitle?:S, format?:number|currency|percent|compact, unit?:S, data:object[], donut?:B, centerLabel?:S): Part-to-whole.
+- `Sparkline`(label?:S, values:N[], value?:S, delta?:S, tone?:positive|negative|default): Tiny trend with label and latest value; a compact KPI with history, fits in a Grid instead of Stat.
+- `Heatmap`(title?:S, subtitle?:S, format?:number|currency|percent|compact, unit?:S, data:object[]): Matrix of values, e.g.
+- `A2UIBroken`(text:S): Inline fallback for an invalid component.
+- `A2UIFrame`(): Pending component frame.
+- `Provenance`(kind:source|calculated|observed, text:S): Origin and method for a data block.
+- `IopCard`(title?:S, children:ChildList): 
+- `IopPill`(text:S, tone?:S): 
+- `IopStepper`(steps:S[], current:N): 
+- `IopChoice`(label?:S, options:object[], value?:S): 
+- `IopTable`(columns:S[], rows:object[], pills?:S[], bars?:S[], filterColumn?:S, filterValue?:S, maxRows?:N): 

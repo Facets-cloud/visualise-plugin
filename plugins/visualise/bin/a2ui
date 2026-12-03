@@ -23,4 +23,6 @@ expected=$(awk -v name="$asset" '$2 == name || $2 == "*" name {print $1}' "$tmp/
 if command -v sha256sum >/dev/null 2>&1; then actual=$(sha256sum "$tmp/$asset" | awk '{print $1}'); elif command -v shasum >/dev/null 2>&1; then actual=$(shasum -a 256 "$tmp/$asset" | awk '{print $1}'); else fail 'SHA-256 tool unavailable'; fi
 [ "$actual" = "$expected" ] || fail 'checksum mismatch'
 chmod 755 "$tmp/$asset" && mv "$tmp/$asset" "$cache" || fail 'cannot install binary'
+rm -rf "$tmp"
+trap - EXIT HUP INT TERM
 exec "$cache" "$@"

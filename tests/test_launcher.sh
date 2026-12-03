@@ -20,4 +20,7 @@ A2UI_HOME="$tmp/home" A2UI_RELEASE_BASE="file://$tmp/releases" "$tmp/plugin/bin/
 status=$?
 set -e
 [ "$status" -eq 3 ]
+if command -v sha256sum >/dev/null 2>&1; then sha256sum "$tmp/releases/a2ui-$os-$arch" | awk -v n="a2ui-$os-$arch" '{print $1 "  " n}' > "$tmp/releases/checksums.txt"; else shasum -a 256 "$tmp/releases/a2ui-$os-$arch" | awk -v n="a2ui-$os-$arch" '{print $1 "  " n}' > "$tmp/releases/checksums.txt"; fi
+[ "$(A2UI_HOME="$tmp/home" A2UI_RELEASE_BASE="file://$tmp/releases" "$tmp/plugin/bin/a2ui" status)" = 'called:status' ]
+[ -z "$(find "$tmp/home/bin" -name '.download.*' -print)" ]
 echo 'launcher tests passed'

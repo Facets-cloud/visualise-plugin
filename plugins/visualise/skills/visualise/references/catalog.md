@@ -1899,6 +1899,27 @@ Matrix of values, e.g. day x hour. data [{x,y,value}] with x,y categories.
 
 Example component shape: `{"id":"example","component":"Heatmap"}` (add the props needed for your content).
 
+## A2UIBroken
+
+Inline fallback for an invalid component.
+
+**Props**
+
+- `component`: `{"const":"A2UIBroken"}`
+- `text`: `{"anyOf":[{"type":"string"},{"$ref":"common_types.json#/$defs/DataBinding"},{"$ref":"common_types.json#/$defs/FunctionCall"}]}`
+
+Example component shape: `{"id":"example","component":"A2UIBroken"}` (add the props needed for your content).
+
+## A2UIFrame
+
+Pending component frame.
+
+**Props**
+
+- `component`: `{"const":"A2UIFrame"}`
+
+Example component shape: `{"id":"example","component":"A2UIFrame"}` (add the props needed for your content).
+
 ## Provenance
 
 Origin and method for a data block.

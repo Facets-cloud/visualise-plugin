@@ -39,9 +39,10 @@ Start a new session and invoke the `visualise:visualise` skill.
 
 ## Try it
 
-- “Compare these two rollout plans visually and let me choose.”
-- “Show a live checklist for this release and ask me about the remaining decisions.”
-- “Turn these test results into a table I can explore with follow-up questions.”
+- “Track a sample migration with steps, progress, and an approval checkpoint.”
+- “Compare canary, blue-green, and in-place rollout designs.”
+- “Review this fictional cache refresh change by risk and show its call path.”
+- “Explain OAuth sign-in with a sequence diagram and the key steps.”
 
 See [examples](examples/) for fictional pages and prompts, and the [worked conversation](plugins/visualise/skills/visualise/references/example.md) for the push, action and update loop.
 

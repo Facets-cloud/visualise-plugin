@@ -1,0 +1,22 @@
+[
+  {"version":"1.0","createSurface":{"surfaceId":"pr-review","catalogId":"https://facets.cloud/a2ui/catalogs/visualise/v1"}},
+  {"version":"1.0","updateComponents":{"surfaceId":"pr-review","components":[
+    {"id":"root","component":"Column","children":["heading","summary","files","callgraph","checklist","explain"]},
+    {"id":"heading","component":"Heading","eyebrow":"Fictional change set","text":"Review the cache refresh patch","subtitle":"Three files changed, grouped by review risk"},
+    {"id":"summary","component":"StatGroup","items":[{"label":"Files changed","value":3},{"label":"Lines added","value":42},{"label":"Risk flagged","value":1}]},
+    {"id":"files","component":"DataTable","title":"Changed files","columns":[{"key":"file","label":"File"},{"key":"risk","label":"Risk","format":"badge"},{"key":"change","label":"What changed"}],"rows":[
+      {"file":"src/cache/refresh.ts","risk":"High","change":"Retry loop now refreshes stale entries"},
+      {"file":"src/cache/refresh.test.ts","risk":"Low","change":"Covers timeout and retry behavior"},
+      {"file":"docs/cache.md","risk":"Low","change":"Explains the refresh interval"}
+    ],"searchable":false,"pageSize":5},
+    {"id":"callgraph","component":"Diagram","title":"Refresh call path","source":"flowchart TD\n  Scheduler --> Refresh\n  Refresh --> Cache\n  Refresh --> Fetcher\n  Fetcher --> Origin\n  Refresh -->|on failure| Retry\n  Retry --> Refresh"},
+    {"id":"checklist","component":"Section","title":"Review checklist","children":["check1","check2","check3"]},
+    {"id":"check1","component":"CheckBox","label":"Retry behavior is bounded","value":false},
+    {"id":"check2","component":"CheckBox","label":"Errors preserve the original cause","value":false},
+    {"id":"check3","component":"CheckBox","label":"Tests cover stale and fresh entries","value":false},
+    {"id":"explain","component":"Section","title":"Ask about a file","children":["explain1","explain2","explain3"]},
+    {"id":"explain1","component":"Button","label":"Explain refresh.ts","variant":"soft","onClick":{"event":{"name":"explain_refresh"}}},
+    {"id":"explain2","component":"Button","label":"Explain the tests","variant":"soft","onClick":{"event":{"name":"explain_tests"}}},
+    {"id":"explain3","component":"Button","label":"Explain the docs","variant":"soft","onClick":{"event":{"name":"explain_docs"}}}
+  ]}}
+]

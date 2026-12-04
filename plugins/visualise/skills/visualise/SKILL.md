@@ -1,6 +1,6 @@
 ---
 name: visualise
-description: Use to show things visually, compare, choose, or show dashboards or progress: opens a live local page in the user's browser that the agent keeps updating, with clicks and messages returned to the agent; not for publishing or sharing a link.
+description: "Use when a visual explanation, walkthrough, comparison, choice, plan, or tracker would help. Examples: explain a concept, understand a codebase or PR, compare rollout options, gather setup answers, plan a sprint, track a migration, or explore test results in a dashboard. Trigger even without a page request. Not for publishing/sharing links, standalone image charts or files, routine text/code edits, or plain text answers."
 ---
 # Visualise
 

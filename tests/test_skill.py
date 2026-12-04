@@ -36,6 +36,15 @@ class SkillTest(unittest.TestCase):
         self.assertTrue(sections)
         self.assertTrue(all(any(child not in by_id for child in section['children']) for section in sections))
 
+    def test_section_example_has_visual_widgets(self):
+        text = (SKILL / 'SKILL.md').read_text()
+        snippets = text.split('```json\n')
+        components = json.loads(snippets[2].split('\n```', 1)[0])[0]['updateComponents']['components']
+        by_id = {c['id']: c for c in components}
+        self.assertEqual(by_id['section-content']['component'], 'Column')
+        self.assertTrue(any(c['component'] in ('Chart', 'ComparisonTable') for c in components))
+        self.assertTrue(any(c['component'] == 'StatGroup' for c in components))
+
     def test_compact_reference_covers_components(self):
         path = os.environ.get('A2UI_CATALOG')
         if not path or not Path(path).is_file():

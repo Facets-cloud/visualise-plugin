@@ -1,5 +1,5 @@
 {
   "name": "visualise",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "description": "Use to show things visually, compare, choose, or show dashboards or progress: opens a live local page in the user's browser that the agent keeps updating, with clicks and messages returned to the agent; not for publishing or sharing a link."
 }

@@ -1,5 +1,5 @@
 [
   {"version":"1.0","updateComponents":{"surfaceId":"plans","components":[
-    {"id":"comparison","component":"Text","text":"Plan A starts sooner with a smaller scope. Plan B takes longer and includes more features."}
+    {"id":"comparison","component":"ComparisonTable","options":["Plan A","Plan B"],"rows":[{"feature":"Start","values":["Sooner","Later"]},{"feature":"Scope","values":["Smaller","Larger"]}]}
   ]}}
 ]

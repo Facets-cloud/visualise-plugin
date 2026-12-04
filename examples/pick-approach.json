@@ -1,0 +1,18 @@
+[
+  {"version":"1.0","createSurface":{"surfaceId":"pick-approach","catalogId":"https://facets.cloud/a2ui/catalogs/visualise/v1"}},
+  {"version":"1.0","updateComponents":{"surfaceId":"pick-approach","components":[
+    {"id":"root","component":"Column","children":["heading","comparison","diagram","choices","note"]},
+    {"id":"heading","component":"Heading","text":"Choose a rollout approach","subtitle":"Three fictional designs for the sample service"},
+    {"id":"comparison","component":"ComparisonTable","title":"Tradeoffs","options":["Canary","Blue-green","In-place"],"rows":[
+      {"feature":"Traffic risk","values":["Low","Low","Medium"]},
+      {"feature":"Infrastructure cost","values":["Medium","High","Low"]},
+      {"feature":"Rollback speed","values":["Fast","Fast","Moderate"]}
+    ]},
+    {"id":"diagram","component":"Diagram","title":"Canary traffic path","source":"flowchart LR\n  Users --> Router\n  Router -->|small slice| New\n  Router -->|remaining| Current\n  New --> Metrics\n  Metrics -->|healthy| Expand\n  Metrics -->|regression| Rollback"},
+    {"id":"choices","component":"Row","children":["canary","bluegreen","inplace"]},
+    {"id":"canary","component":"Button","label":"Go with canary","onClick":{"event":{"name":"choose_canary"}}},
+    {"id":"bluegreen","component":"Button","label":"Go with blue-green","onClick":{"event":{"name":"choose_blue_green"}}},
+    {"id":"inplace","component":"Button","label":"Go with in-place","onClick":{"event":{"name":"choose_in_place"}}},
+    {"id":"note","component":"Caption","text":"A selection records the preferred design. Confirm separately before changing a live system."}
+  ]}}
+]

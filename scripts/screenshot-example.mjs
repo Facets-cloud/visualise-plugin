@@ -1,13 +1,13 @@
-// node scripts/screenshot-example.mjs <cdp-port> <page-url> <out.png>
+// node scripts/screenshot-example.mjs <cdp-port> <page-url> <out.png> [light|dark]
 // Headless Chrome only (start it with --headless=new --remote-debugging-port=<port>). Waits until diagrams render and the bar says Listening, then crops to the content.
 import {writeFileSync} from 'node:fs';
-const [port,url,out]=process.argv.slice(2);
-const t=await (await fetch(`http://127.0.0.1:${port}/json/new?${encodeURIComponent(url)}`,{method:'PUT'})).json();
+const [port,url,out,scheme='light']=process.argv.slice(2);
+const t=await (await fetch(`http://localhost:${port}/json/new?${encodeURIComponent(url)}`,{method:'PUT'})).json();
 const ws=new WebSocket(t.webSocketDebuggerUrl); await new Promise(r=>ws.onopen=r);
 let id=0; const pending=new Map(); ws.onmessage=e=>{const m=JSON.parse(e.data); if(m.id&&pending.has(m.id)){pending.get(m.id)(m);pending.delete(m.id)}};
 const send=(method,params={})=>new Promise(r=>{const i=++id; pending.set(i,r); ws.send(JSON.stringify({id:i,method,params}))});
 await send('Emulation.setDeviceMetricsOverride',{width:1280,height:600,deviceScaleFactor:1,mobile:false});
-await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-color-scheme',value:scheme},{name:'prefers-reduced-motion',value:'reduce'}]});
 const ev=async x=>(await send('Runtime.evaluate',{expression:x,returnByValue:true})).result.result.value;
 let ok=false;
 for(let i=0;i<60;i++){ await new Promise(r=>setTimeout(r,250));

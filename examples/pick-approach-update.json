@@ -1,0 +1,8 @@
+[
+  {"version":"1.0","updateComponents":{"surfaceId":"pick-approach","components":[
+    {"id":"root","component":"Column","children":["heading","comparison","diagram","choices","note","drilldown","canary-detail"]},
+    {"id":"canary-detail","component":"Section","title":"Canary rollout, step by step","children":["canary-flow","canary-metrics"]},
+    {"id":"canary-flow","component":"Timeline","items":[{"title":"Route 5% of sample traffic","description":"Keep the current version available."},{"title":"Compare error and latency rates","description":"Watch the same window for both versions."},{"title":"Expand or roll back","description":"Increase in steps only when checks stay healthy."}]},
+    {"id":"canary-metrics","component":"StatGroup","items":[{"label":"Initial slice","value":"5%"},{"label":"Observe for","value":"15 min"},{"label":"Rollback","value":"One click"}]}
+  ]}}
+]

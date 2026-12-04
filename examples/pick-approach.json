@@ -1,7 +1,7 @@
 [
   {"version":"1.0","createSurface":{"surfaceId":"pick-approach","catalogId":"https://facets.cloud/a2ui/catalogs/visualise/v1"}},
   {"version":"1.0","updateComponents":{"surfaceId":"pick-approach","components":[
-    {"id":"root","component":"Column","children":["heading","comparison","diagram","choices","note"]},
+    {"id":"root","component":"Column","children":["heading","comparison","diagram","choices","note","drilldown"]},
     {"id":"heading","component":"Heading","text":"Choose a rollout approach","subtitle":"Three fictional designs for the sample service"},
     {"id":"comparison","component":"ComparisonTable","title":"Tradeoffs","options":["Canary","Blue-green","In-place"],"rows":[
       {"feature":"Traffic risk","values":["Low","Low","Medium"]},
@@ -13,6 +13,7 @@
     {"id":"canary","component":"Button","label":"Go with canary","onClick":{"event":{"name":"choose_canary"}}},
     {"id":"bluegreen","component":"Button","label":"Go with blue-green","onClick":{"event":{"name":"choose_blue_green"}}},
     {"id":"inplace","component":"Button","label":"Go with in-place","onClick":{"event":{"name":"choose_in_place"}}},
-    {"id":"note","component":"Caption","text":"A selection records the preferred design. Confirm separately before changing a live system."}
+    {"id":"note","component":"Caption","text":"A selection records the preferred design. Confirm separately before changing a live system."},
+    {"id":"drilldown","component":"Button","label":"Dive deeper into canary","variant":"soft","onClick":{"event":{"name":"explain_canary"}}}
   ]}}
 ]

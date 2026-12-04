@@ -1,0 +1,8 @@
+[
+  {"version":"1.0","updateComponents":{"surfaceId":"pr-review","components":[
+    {"id":"root","component":"Column","children":["heading","summary","files","callgraph","checklist","explain","refresh-detail"]},
+    {"id":"refresh-detail","component":"Section","title":"Refresh retry path","children":["refresh-flow","refresh-risks"]},
+    {"id":"refresh-flow","component":"Diagram","title":"What happens on a stale entry","source":"flowchart TD\n  Read --> Stale?\n  Stale? -->|no| Return\n  Stale? -->|yes| Refresh\n  Refresh -->|success| Store\n  Refresh -->|timeout| Backoff\n  Backoff --> Retry\n  Retry -->|limit reached| ReturnError"},
+    {"id":"refresh-risks","component":"Alert","title":"Review focus","message":"Check that retries stop at a fixed limit and preserve the first failure as the cause."}
+  ]}}
+]

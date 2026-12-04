@@ -1,0 +1,8 @@
+[
+  {"version":"1.0","updateComponents":{"surfaceId":"oauth-explainer","components":[
+    {"id":"root","component":"Column","children":["heading","sequence","steps","comparison","drilldown","code-detail"]},
+    {"id":"code-detail","component":"Section","title":"Inside the code exchange","children":["exchange-flow","exchange-facts"]},
+    {"id":"exchange-flow","component":"Timeline","items":[{"title":"Validate state","description":"Match the callback to the sign-in request."},{"title":"Exchange the short-lived code","description":"Send it over a back channel using the app credentials."},{"title":"Validate the response","description":"Check issuer, audience, signature and expiry."}]},
+    {"id":"exchange-facts","component":"KeyValueList","items":[{"label":"Code","value":"Short-lived and single-use"},{"label":"Token","value":"Scoped to approved access"},{"label":"Password","value":"Stays with the identity provider"}]}
+  ]}}
+]

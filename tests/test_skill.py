@@ -95,6 +95,28 @@ class SkillTest(unittest.TestCase):
             self.assertIn('`' + name + '`(', reference)
         self.assertIn('references/components.md', (SKILL / 'SKILL.md').read_text())
 
+    def test_component_reference_groups_choices_and_disambiguates_shapes(self):
+        catalog_path = os.environ.get('A2UI_CATALOG')
+        if not catalog_path or not Path(catalog_path).is_file():
+            self.skipTest('Set A2UI_CATALOG to built catalog.json')
+        catalog = json.loads(Path(catalog_path).read_text())
+        reference = (SKILL / 'references/components.md').read_text()
+        expected_groups = ('Layout', 'Text', 'Inputs and choices', 'Numbers and status',
+                           'Comparisons and tables', 'Charts', 'Time and progress',
+                           'Diagrams and media', 'Feedback', 'Agent-specific')
+        for group in expected_groups:
+            self.assertRegex(reference, rf'^## {group}: Use for .+ Prefer .+$', group)
+        rows = [line for line in reference.splitlines() if line.startswith('- `')]
+        names = [line.split('`', 2)[1] for line in rows]
+        self.assertEqual(sorted(names), sorted(catalog['components']))
+        self.assertEqual(len(names), len(set(names)))
+        for row in rows:
+            self.assertRegex(row, r'\): Use when .+\.$')
+        self.assertIn('data:{x:S|N,y:N,series?:S}[]', reference)
+        self.assertIn('multiple services with per-service health fields', reference)
+        self.assertIn('KeyValueList for one entity\'s named facts', reference)
+        self.assertIn('Iop* components are internal: avoid', reference)
+
     def test_catalog_covers_components(self):
         path = os.environ.get('A2UI_CATALOG')
         if not path or not Path(path).is_file():

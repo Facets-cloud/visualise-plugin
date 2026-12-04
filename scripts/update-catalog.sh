@@ -21,14 +21,21 @@ function type(schema) {
  if (schema.const) return JSON.stringify(schema.const);
  if (schema.anyOf) return [...new Set(schema.anyOf.filter(x=>!x.$ref || !/DataBinding|FunctionCall/.test(x.$ref)).map(type))].join('|') || 'value';
  if (Array.isArray(schema.type)) return schema.type.map(t=>type({type:t})).join('|');
- if (schema.type==='string') return 'S'; if(schema.type==='number'||schema.type==='integer')return 'N'; if(schema.type==='boolean')return 'B'; if(schema.type==='array')return type(schema.items)+'[]'; if(schema.type==='object')return 'object'; return '?';
+ if (schema.type==='string') return 'S'; if(schema.type==='number'||schema.type==='integer')return 'N'; if(schema.type==='boolean')return 'B'; if(schema.type==='array'){const item=type(schema.items);return (item.includes('|')&&!item.startsWith('{')?'('+item+')':item)+'[]';}
+ if(schema.type==='object') {
+  const props=schema.properties||{}; const names=Object.keys(props);
+  if (!names.length) return 'object';
+  const required=new Set(schema.required||[]);
+  return '{'+names.map(key=>`${key}${required.has(key)?'':'?'}:${type(props[key])}`).join(',')+'}';
+ }
+ return '?';
 }
 const compact=['# Components', '', `Catalog ID: \`${c.catalogId}\``, '', 'FORMAT: Use an array of A2UI 1.0 operations. Put root first in the flat component list, with unique IDs and child IDs as references. Use {"@path":"/value"} for bindings and {"event":{"name":"action"}} for actions.', '', `DESIGN: ${c.instructions || 'Use focused layouts, clear labels, and components suited to the data. Provide sources for consequential facts.'}`, '', 'Signatures use S for string, N for number, B for boolean, and ? for optional props. See catalog.md for exact schemas.', ''];
 for (const [name, component] of Object.entries(c.components)) {
  const required=new Set(component.required||[]);
  const props=Object.entries(component.props||{}).filter(([key])=>key!=='component'&&(!style.has(key)||required.has(key))).map(([key,schema])=>`${key}${required.has(key)?'':'?'}:${type(schema)}`);
  const description=(component.description||'').split(/(?<=[.!?])\s/)[0];
- compact.push(`- \`${name}\`(${props.join(', ')}): ${description}`);
+ compact.push(`- \`${name}\`(${props.join(', ')}): ${description}`.trimEnd());
 }
 fs.writeFileSync(require('path').join(require('path').dirname(process.argv[3]),'components.md'),compact.join('\n')+'\n');
 JS

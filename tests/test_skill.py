@@ -1,5 +1,8 @@
 import json
 import os
+import re
+import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -44,6 +47,43 @@ class SkillTest(unittest.TestCase):
         self.assertEqual(by_id['section-content']['component'], 'Column')
         self.assertTrue(any(c['component'] in ('Chart', 'ComparisonTable') for c in components))
         self.assertTrue(any(c['component'] == 'StatGroup' for c in components))
+
+    def test_compact_signatures_show_object_array_items(self):
+        reference = (SKILL / 'references/components.md').read_text()
+        for signature in (
+            'data:{x:S|N,y:N,series?:S}[]',
+            'rows:{feature:S,values:(S|N|B)[]}[]',
+            'items:{label:S,value:S|N,delta?:S,trend?:up|down|flat}[]',
+        ):
+            self.assertIn(signature, reference)
+
+    def test_skill_and_example_payloads_validate_with_daemon(self):
+        binary = os.environ.get('A2UI_BINARY')
+        if not binary or not Path(binary).is_file():
+            self.skipTest('Set A2UI_BINARY to a built daemon CLI')
+        skill_text = (SKILL / 'SKILL.md').read_text()
+        payloads = [(f'SKILL.md snippet {i + 1}', json.loads(snippet))
+                    for i, snippet in enumerate(re.findall(r'```json\n(.*?)\n```', skill_text, re.S))]
+        payloads.extend((path.name, json.loads(path.read_text()))
+                        for path in sorted((SKILL / 'references').glob('example-*.json')))
+        for name, operations in payloads:
+            if not any('createSurface' in op for op in operations):
+                create = {'version': '1.0', 'createSurface': {'surfaceId': 'validation'}}
+                has_root = any(c.get('id') == 'root'
+                               for op in operations
+                               for c in op.get('updateComponents', {}).get('components', []))
+                if not has_root:
+                    root = {'version': '1.0', 'updateComponents': {'surfaceId': 'validation', 'components': [
+                        {'id': 'root', 'component': 'Column'}]}}
+                    operations = [create, root] + operations
+                else:
+                    operations = [create] + operations
+            with tempfile.NamedTemporaryFile(mode='w', suffix='.json') as payload:
+                json.dump(operations, payload)
+                payload.flush()
+                result = subprocess.run([binary, 'validate', payload.name, '--json'],
+                                        capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, f'{name}: {result.stderr} {result.stdout}')
 
     def test_compact_reference_covers_components(self):
         path = os.environ.get('A2UI_CATALOG')

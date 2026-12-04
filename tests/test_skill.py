@@ -10,6 +10,24 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / 'plugins/visualise/skills/visualise'
 
 class SkillTest(unittest.TestCase):
+    def test_page_is_a_shared_screen_with_named_actions_and_progressive_disclosure(self):
+        text = (SKILL / 'SKILL.md').read_text()
+        for phrase in ('shared screen', 'explores and steers', 'answer by updating it',
+                       'Explain more', 'Dive deeper', 'Show example', 'Compare with',
+                       'Why?', 'What if', 'reusing its component IDs',
+                       'Put parallel options, phases, test cases, or repo areas in Tabs rather than separate stacked sections.',
+                       'stage long forms in steps'):
+            self.assertIn(phrase, text)
+        snippets = text.split('```json\n')
+        example = json.loads(snippets[2].split('\n```', 1)[0])[0]['updateComponents']['components']
+        actions = [c for c in example if c.get('component') == 'Button' and c.get('onClick')]
+        self.assertTrue(actions, 'worked section example must end with an action row')
+        self.assertTrue(any(c.get('label') == 'Explain more' for c in actions))
+        by_id = {c['id']: c for c in example}
+        self.assertTrue(any(c.get('component') == 'Row' and
+                            any(action['id'] in c.get('children', []) for action in actions)
+                            for c in example), 'action buttons must be grouped in a row')
+
     def test_loop_contract(self):
         text = (SKILL / 'SKILL.md').read_text()
         self.assertIn('name: visualise', text)

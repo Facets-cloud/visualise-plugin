@@ -102,8 +102,8 @@ class SkillTest(unittest.TestCase):
         catalog = json.loads(Path(catalog_path).read_text())
         reference = (SKILL / 'references/components.md').read_text()
         skill = (SKILL / 'SKILL.md').read_text()
-        self.assertIn('For several services with latency and health, use Table or DataTable.', skill)
-        self.assertIn('For one cluster\'s region, version, and node count, use KeyValueList alone, not StatGroup.', skill)
+        self.assertIn('Many items sharing fields: Table or DataTable.', skill)
+        self.assertIn('Facts about one thing: KeyValueList, not StatGroup.', skill)
         expected_groups = ('Layout', 'Text', 'Inputs and choices', 'Numbers and status',
                            'Comparisons and tables', 'Charts', 'Time and progress',
                            'Diagrams and media', 'Feedback', 'Agent-specific')

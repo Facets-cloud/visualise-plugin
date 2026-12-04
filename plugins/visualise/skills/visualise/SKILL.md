@@ -41,7 +41,7 @@ Pick the widget by the shape of the content:
 - Key facts: KeyValueList, TagList or Badge.
 - Warnings and decisions: Callout or Alert; choices: ChoicePicker, Button or Form.
 
-For several services with latency and health, use Table or DataTable. For one cluster's region, version, and node count, use KeyValueList alone, not StatGroup.
+Many items sharing fields: Table or DataTable. Facts about one thing: KeyValueList, not StatGroup.
 
 Markdown and Text are glue: at most two short sentences per section, never a whole section. Every section needs a non-text widget unless genuinely prose, such as a quote. For visual explainers, lead with a diagram or flow, then steps as a Timeline, then a small comparison. If `textOnly` in push or update output is non-empty, rewrite those sections with widgets in the next update.
 

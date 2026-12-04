@@ -100,6 +100,7 @@ Signatures use S for string, N for number, B for boolean, and ? for optional pro
 - `PieChart`(title?:S, subtitle?:S, format?:number|currency|percent|compact, unit?:S, data:{label:S,value:N}[], donut?:B, centerLabel?:S): Part-to-whole.
 - `Sparkline`(label?:S, values:N[], value?:S, delta?:S, tone?:positive|negative|default): Tiny trend with label and latest value; a compact KPI with history, fits in a Grid instead of Stat.
 - `Heatmap`(title?:S, subtitle?:S, format?:number|currency|percent|compact, unit?:S, data:{x:S,y:S,value:N}[]): Matrix of values, e.g.
+- `Diagram`(title?:S, source:S, caption?:S): Mermaid diagram: flows, sequences, states, architecture, timelines.
 - `A2UIBroken`(text:S): Inline fallback for an invalid component.
 - `A2UIFrame`(): Pending component frame.
 - `Provenance`(kind:source|calculated|observed, text:S): Origin and method for a data block.

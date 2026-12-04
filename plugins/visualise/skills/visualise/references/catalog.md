@@ -1899,6 +1899,19 @@ Matrix of values, e.g. day x hour. data [{x,y,value}] with x,y categories.
 
 Example component shape: `{"id":"example","component":"Heatmap"}` (add the props needed for your content).
 
+## Diagram
+
+Mermaid diagram: flows, sequences, states, architecture, timelines. Prefer over Svg.
+
+**Props**
+
+- `component`: `{"const":"Diagram"}`
+- `title`: `{"anyOf":[{"type":"string"},{"$ref":"common_types.json#/$defs/DataBinding"},{"$ref":"common_types.json#/$defs/FunctionCall"}]}`
+- `source`: `{"anyOf":[{"type":"string"},{"$ref":"common_types.json#/$defs/DataBinding"},{"$ref":"common_types.json#/$defs/FunctionCall"}]}`
+- `caption`: `{"anyOf":[{"type":"string"},{"$ref":"common_types.json#/$defs/DataBinding"},{"$ref":"common_types.json#/$defs/FunctionCall"}]}`
+
+Example component shape: `{"id":"example","component":"Diagram"}` (add the props needed for your content).
+
 ## A2UIBroken
 
 Inline fallback for an invalid component.

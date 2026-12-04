@@ -18,6 +18,14 @@ class SkillTest(unittest.TestCase):
         self.assertNotIn('—', text)
         self.assertNotIn('document overviews', text)
 
+    def test_mermaid_diagram_guidance(self):
+        text = (SKILL / 'SKILL.md').read_text()
+        self.assertIn('How it works, architecture or flow: Diagram with Mermaid source; Svg only for custom drawings Mermaid cannot express.', text)
+        snippets = re.findall(r'```mermaid\n(.*?)\n```', text, re.S)
+        self.assertTrue(snippets, 'skill must include a Mermaid source example')
+        self.assertGreaterEqual(len(snippets[0].splitlines()), 3)
+        self.assertLessEqual(len(snippets[0].splitlines()), 5)
+
     def test_wait_cursor_guidance(self):
         for path in (SKILL / "SKILL.md", SKILL / "references/loop.md"):
             text = path.read_text()

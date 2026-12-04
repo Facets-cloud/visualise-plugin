@@ -5,10 +5,10 @@
     {"id":"heading","component":"Heading","text":"How OAuth sign-in works","subtitle":"The app gets limited access without receiving your password"},
     {"id":"sequence","component":"Diagram","title":"Authorization code flow","source":"sequenceDiagram\n  actor User\n  participant App\n  participant Browser\n  participant Provider\n  User->>App: Choose sign in\n  App->>Browser: Open authorization request\n  Browser->>Provider: Request consent\n  Provider->>User: Show requested access\n  User->>Provider: Approve access\n  Provider-->>Browser: Return authorization code\n  Browser-->>App: Send code to callback\n  App->>Provider: Exchange code securely\n  Provider-->>App: Return scoped token"},
     {"id":"steps","component":"Timeline","items":[
-      {"title":"Redirect","description":"The app sends the browser to the identity provider with a scoped request.","status":"done"},
-      {"title":"Consent","description":"The person signs in at the provider and reviews the requested access.","status":"current"},
-      {"title":"Code exchange","description":"The app exchanges a short-lived code for a scoped token.","status":"upcoming"},
-      {"title":"API access","description":"The app uses the token within its granted scope.","status":"upcoming"}
+      {"title":"Redirect","description":"The app sends the browser to the identity provider with a scoped request."},
+      {"title":"Consent","description":"The person signs in at the provider and reviews the requested access."},
+      {"title":"Code exchange","description":"The app exchanges a short-lived code for a scoped token."},
+      {"title":"API access","description":"The app uses the token within its granted scope."}
     ]},
     {"id":"comparison","component":"ComparisonTable","title":"What travels where","options":["Password","Authorization code","Access token"],"rows":[
       {"feature":"Sent to the app","values":["No","Yes, briefly","Yes, when needed"]},

@@ -24,13 +24,25 @@ class ExamplesTest(unittest.TestCase):
             with self.subTest(filename=filename):
                 self.assertTrue((EXAMPLES / filename).is_file())
                 self.assertTrue(required <= components(EXAMPLES / filename))
-
-        tracker_update = EXAMPLES / "agent-task-tracker-update.json"
-        self.assertTrue(tracker_update.is_file())
-        update_ops = json.loads(tracker_update.read_text())
-        self.assertTrue(any("updateComponents" in op for op in update_ops))
+                page = json.loads((EXAMPLES / filename).read_text())
+                self.assertTrue(
+                    any(
+                        item["component"] == "Button" and item.get("onClick")
+                        for item in page[-1]["updateComponents"]["components"]
+                    ),
+                    f"{filename} should include an interactive drill-down button",
+                )
+                update_file = EXAMPLES / filename.replace(".json", "-update.json")
+                self.assertTrue(update_file.is_file(), f"missing clicked state: {update_file.name}")
+                update_ops = json.loads(update_file.read_text())
+                update = next(op["updateComponents"] for op in update_ops if "updateComponents" in op)
+                self.assertEqual(update["surfaceId"], page[0]["createSurface"]["surfaceId"])
+                self.assertTrue(any(item["id"] == "root" for item in update["components"]))
+                self.assertTrue(any(item["id"] != "root" for item in update["components"]))
 
         readme = (EXAMPLES / "README.md").read_text()
+        self.assertIn("0.3.6", (ROOT / "README.md").read_text())
+        self.assertTrue((EXAMPLES / "agent-task-tracker-progress-update.json").is_file())
         for filename in expected:
             self.assertIn(filename, readme)
         self.assertIn("docs/images/example-agent-task-tracker.png", readme)

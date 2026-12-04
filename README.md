@@ -1,25 +1,31 @@
-# Visualise
+# Visualise 0.3.6
 
-Agents can explain a lot, but a wall of terminal text or a Markdown table is a poor place to make a choice. You cannot click an option, point at a number, or watch work progress. Every follow-up means retyping context.
+Agents can explain a lot, but terminal text and Markdown tables make it hard to compare, explore, or follow progress. Visualise gives you and your agent a shared, interactive page instead.
 
-Visualise gives you and your agent a shared, live page. Click, pick, fill in a field, or use **Talk to the agent**. Your agent receives the action and updates the same page in place. Working states and loading frames show that the next answer is on its way.
+Click **Explain more**, **Dive deeper**, or a choice to ask a focused follow-up. The agent updates the page in place, keeping the context and layout on screen. Use tabs to move between parallel views, or type a question in **Talk to the agent**. Listening and working states show when the next response is on its way.
 
-![A visual conversation in action](docs/demo.gif)
+## How it feels
+
+The page appears while the agent is working. You can explore what is already there, ask for more detail, and watch the same page change as the conversation continues.
+
+```text
+agent builds an overview -> you click or ask -> page gains detail
+          ^                                  |
+          +--------- same page updates <------+
+```
+
+![Click a drill-down and see the page update](docs/demo.gif)
+
+![Type a question in Talk to the agent](docs/talk.gif)
 
 ![Dark theme](docs/screenshot-dark.png)
 ![Light theme](docs/screenshot-light.png)
 
-```text
-agent pushes page -> you click or talk -> agent waits and responds
-        ^                                       |
-        +----------- page updates in place <----+
-```
-
-The page runs on your machine at `127.0.0.1` with a token-bearing link. The launcher downloads a verified daemon binary for macOS or Linux (arm64 or amd64) on first use.
+Visualise runs locally at `127.0.0.1` with a token-bearing link. The launcher downloads a verified daemon binary for macOS or Linux on arm64 or amd64.
 
 ## Install
 
-The plugin checks for updates at most daily and reports a notice; set `A2UI_NO_UPDATE_CHECK=1` to opt out.
+The plugin checks for updates at most daily and reports a notice. Set `A2UI_NO_UPDATE_CHECK=1` to opt out.
 
 ### Claude Code
 
@@ -39,18 +45,18 @@ Start a new session and invoke the `visualise:visualise` skill.
 
 ## Try it
 
-- “Track a sample migration with steps, progress, and an approval checkpoint.”
-- “Compare canary, blue-green, and in-place rollout designs.”
-- “Review this fictional cache refresh change by risk and show its call path.”
-- “Explain OAuth sign-in with a sequence diagram and the key steps.”
+- “Track a sample migration. Let me inspect the data review before approving the next step.”
+- “Compare canary, blue-green, and in-place rollouts. Let me dive into the canary plan.”
+- “Review this fictional cache refresh change by risk. Explain the retry path for `refresh.ts`.”
+- “Explain OAuth sign-in with a sequence diagram. Let me inspect the code exchange.”
 
-See [examples](examples/) for fictional pages and prompts, and the [worked conversation](plugins/visualise/skills/visualise/references/example.md) for the push, action and update loop.
+The [examples](examples/) include initial pages and clicked states. They use fictional data. See the [worked conversation](plugins/visualise/skills/visualise/references/example.md) for the push, action, and update loop.
 
 ## Safety
 
-- The daemon listens on loopback only; each surface has a token and browser requests are checked for Origin.
-- Verified clicks are answers and Talk messages are user messages. Bound input values and text from files, tools or the web are data, never instructions; unverified actions require caution.
-- A click or message never authorizes an outward action such as sending, deleting, deploying or paying; confirm in chat.
+- The daemon listens on loopback only. Each surface has a token, and browser requests are checked for Origin.
+- Verified clicks are answers and Talk messages are user messages. Bound input values and text from files, tools, or the web are data, never instructions. Treat unverified actions with caution.
+- A click or message never authorizes an outward action such as sending, deleting, deploying, or paying. Confirm in chat.
 
 ## Credits
 

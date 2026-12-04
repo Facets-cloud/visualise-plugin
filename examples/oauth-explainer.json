@@ -1,7 +1,7 @@
 [
   {"version":"1.0","createSurface":{"surfaceId":"oauth-explainer","catalogId":"https://facets.cloud/a2ui/catalogs/visualise/v1"}},
   {"version":"1.0","updateComponents":{"surfaceId":"oauth-explainer","components":[
-    {"id":"root","component":"Column","children":["heading","sequence","steps","comparison"]},
+    {"id":"root","component":"Column","children":["heading","sequence","steps","comparison","drilldown"]},
     {"id":"heading","component":"Heading","text":"How OAuth sign-in works","subtitle":"The app gets limited access without receiving your password"},
     {"id":"sequence","component":"Diagram","title":"Authorization code flow","source":"sequenceDiagram\n  actor User\n  participant App\n  participant Browser\n  participant Provider\n  User->>App: Choose sign in\n  App->>Browser: Open authorization request\n  Browser->>Provider: Request consent\n  Provider->>User: Show requested access\n  User->>Provider: Approve access\n  Provider-->>Browser: Return authorization code\n  Browser-->>App: Send code to callback\n  App->>Provider: Exchange code securely\n  Provider-->>App: Return scoped token"},
     {"id":"steps","component":"Timeline","items":[
@@ -14,6 +14,7 @@
       {"feature":"Sent to the app","values":["No","Yes, briefly","Yes, when needed"]},
       {"feature":"Can grant API access","values":["No","No, exchanged first","Yes, within scope"]},
       {"feature":"Typical lifetime","values":["Not shared","Very short","Limited"]}
-    ]}
+    ]},
+    {"id":"drilldown","component":"Button","label":"Dive deeper into the code exchange","variant":"soft","onClick":{"event":{"name":"explain_code_exchange"}}}
   ]}}
 ]

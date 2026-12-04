@@ -1,7 +1,7 @@
 [
   {"version":"1.0","createSurface":{"surfaceId":"agent-task-tracker","catalogId":"https://facets.cloud/a2ui/catalogs/visualise/v1"}},
   {"version":"1.0","updateComponents":{"surfaceId":"agent-task-tracker","components":[
-    {"id":"root","component":"Column","children":["heading","progress","timeline","approval","explain"]},
+    {"id":"root","component":"Column","children":["heading","progress","timeline","approval","explain","drilldown"]},
     {"id":"heading","component":"Heading","eyebrow":"Migration runbook","text":"Move the sample service to the new runtime","subtitle":"A fictional job tracker with one gated step"},
     {"id":"progress","component":"Progress","label":"Migration progress","value":40,"caption":"2 of 5 steps complete"},
     {"id":"timeline","component":"Timeline","items":[
@@ -12,6 +12,7 @@
       {"title":"Verify and close","description":"Check health metrics and remove the old runtime.","status":"upcoming"}
     ]},
     {"id":"approval","component":"Button","label":"Approve data review","variant":"primary","onClick":{"event":{"name":"approve_data_review"}}},
-    {"id":"explain","component":"Caption","text":"The button records a review choice. Confirm separately before any real data copy or traffic change."}
+    {"id":"explain","component":"Caption","text":"The button records a review choice. Confirm separately before any real data copy or traffic change."},
+    {"id":"drilldown","component":"Button","label":"Explain the data review","variant":"soft","onClick":{"event":{"name":"explain_data_review"}}}
   ]}}
 ]

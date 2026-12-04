@@ -1,13 +1,8 @@
 [
   {"version":"1.0","updateComponents":{"surfaceId":"agent-task-tracker","components":[
-    {"id":"progress","component":"Progress","label":"Migration progress","value":80,"caption":"4 of 5 steps complete"},
-    {"id":"timeline","component":"Timeline","items":[
-      {"title":"Inventory workloads","time":"09:10","description":"Found 12 fictional services and mapped dependencies.","status":"done"},
-      {"title":"Build compatibility image","time":"09:24","description":"Smoke checks passed on the sample runtime.","status":"done"},
-      {"title":"Review data migration","time":"09:31","description":"Reviewer approved the sample plan.","status":"done"},
-      {"title":"Switch traffic","time":"09:42","description":"Sample traffic now uses the new runtime.","status":"done"},
-      {"title":"Verify and close","description":"Checking health metrics.","status":"current"}
-    ]},
-    {"id":"approval","component":"Alert","title":"Approval recorded","message":"The fictional reviewer approved the plan. The agent can now continue the job."}
+    {"id":"root","component":"Column","children":["heading","progress","timeline","approval","explain","drilldown","review-detail"]},
+    {"id":"review-detail","component":"Section","title":"Data review details","children":["review-summary","review-steps"]},
+    {"id":"review-summary","component":"KeyValueList","items":[{"label":"Sample records","value":"240 fictional rows"},{"label":"Validation","value":"Schema and counts match"},{"label":"Next gate","value":"Reviewer sign-off"}]},
+    {"id":"review-steps","component":"Timeline","items":[{"title":"Compare record counts","status":"done"},{"title":"Check sample checksums","status":"done"},{"title":"Confirm rollback point","status":"current"}]}
   ]}}
 ]

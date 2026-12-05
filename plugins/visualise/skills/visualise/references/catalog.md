@@ -698,18 +698,6 @@ A block of code in a monospace font.
 
 Example component shape: `{"id":"example","component":"Code"}` (add the props needed for your content).
 
-## Markdown
-
-GitHub-flavored markdown for formatted prose, lists and links
-
-**Props**
-
-- `component`: `{"const":"Markdown"}`
-- `text`: `{"description":"Markdown source","anyOf":[{"type":"string"},{"$ref":"common_types.json#/$defs/DataBinding"},{"$ref":"common_types.json#/$defs/FunctionCall"}]}`
-- `streaming`: `{"description":"Default false","anyOf":[{"type":"boolean"},{"$ref":"common_types.json#/$defs/DataBinding"},{"$ref":"common_types.json#/$defs/FunctionCall"}]}`
-
-Example component shape: `{"id":"example","component":"Markdown"}` (add the props needed for your content).
-
 ## Math
 
 A TeX math formula, typeset with KaTeX. Set block to true for a centered formula on its own line.
@@ -1912,6 +1900,17 @@ Mermaid diagram: flows, sequences, states, architecture, timelines. Prefer over 
 
 Example component shape: `{"id":"example","component":"Diagram"}` (add the props needed for your content).
 
+## Markdown
+
+GitHub-flavored markdown for formatted prose, lists and links
+
+**Props**
+
+- `component`: `{"const":"Markdown"}`
+- `text`: `{"anyOf":[{"type":"string"},{"$ref":"common_types.json#/$defs/DataBinding"},{"$ref":"common_types.json#/$defs/FunctionCall"}]}`
+
+Example component shape: `{"id":"example","component":"Markdown"}` (add the props needed for your content).
+
 ## A2UIBroken
 
 Inline fallback for an invalid component.
@@ -1922,16 +1921,6 @@ Inline fallback for an invalid component.
 - `text`: `{"anyOf":[{"type":"string"},{"$ref":"common_types.json#/$defs/DataBinding"},{"$ref":"common_types.json#/$defs/FunctionCall"}]}`
 
 Example component shape: `{"id":"example","component":"A2UIBroken"}` (add the props needed for your content).
-
-## A2UIFrame
-
-Pending component frame.
-
-**Props**
-
-- `component`: `{"const":"A2UIFrame"}`
-
-Example component shape: `{"id":"example","component":"A2UIFrame"}` (add the props needed for your content).
 
 ## Provenance
 

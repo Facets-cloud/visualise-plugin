@@ -32,7 +32,7 @@ Signatures use S for string, N for number, B for boolean, and ? for optional pro
 - `Strikethrough`(text:S): Use when: Struck-through inline text.
 - `Blockquote`(text:S): Use when: A block quotation with a line on the left.
 - `Code`(text:S, language?:S): Use when: A block of code in a monospace font.
-- `Markdown`(text:S, streaming?:B): Use when: GitHub-flavored markdown for formatted prose, lists and links.
+- `Markdown`(text:S): Use when: GitHub-flavored markdown for formatted prose, lists and links.
 - `Math`(value:S, block?:B): Use when: A TeX math formula, typeset with KaTeX.
 - `ShimmerText`(text:S): Use when: Text with a moving shimmer.
 - `Link`(text:S, href:S, title?:S): Use when: A link.
@@ -119,7 +119,6 @@ Signatures use S for string, N for number, B for boolean, and ? for optional pro
 - `Alert`(title:S, message?:S, tone?:info|success|warning|error): Use when: Inline alert with icon, title and message.
 - `EmptyState`(title:S, description?:S, icon?:S, actionLabel?:S, onAction?:Action): Use when: Empty or zero-results state with icon, title, hint and optional action: no matches, nothing scheduled, inbox zero.
 - `A2UIBroken`(text:S): Use when: Inline fallback for an invalid component.
-- `A2UIFrame`(): Use when: Pending component frame.
 - `Provenance`(kind:source|calculated|observed, text:S): Use when: Origin and method for a data block.
 
 ## Agent-specific: Use for internal agent-facing integrations. Prefer general page components; Iop* components are internal: avoid.

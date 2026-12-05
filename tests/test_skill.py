@@ -10,6 +10,11 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / 'plugins/visualise/skills/visualise'
 
 class SkillTest(unittest.TestCase):
+    def test_talk_replies_use_say(self):
+        text=(ROOT/'plugins/visualise/skills/visualise/SKILL.md').read_text()
+        self.assertIn('a2ui say <id>', text)
+        self.assertIn('shows in the bar', text)
+
     def test_page_is_a_shared_screen_with_named_actions_and_progressive_disclosure(self):
         text = (SKILL / 'SKILL.md').read_text()
         for phrase in ('shared screen', 'explores and steers', 'answer by updating it',

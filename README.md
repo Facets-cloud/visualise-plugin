@@ -1,5 +1,7 @@
 # Visualise 0.3.6
 
+[![scuffmark](https://scuffmark.facets.cloud/badge/visualise-live-interactive-pages-for-claude-code-and-codex.svg)](https://scuffmark.facets.cloud/c/visualise-live-interactive-pages-for-claude-code-and-codex)
+
 Agents can explain a lot, but terminal text and Markdown tables make it hard to compare, explore, or follow progress. Visualise gives you and your agent a shared, interactive page instead.
 
 Click **Explain more**, **Dive deeper**, or a choice to ask a focused follow-up. The agent updates the page in place, keeping the context and layout on screen. Use tabs to move between parallel views, or type a question in **Talk to the agent**. Listening and working states show when the next response is on its way.

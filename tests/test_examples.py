@@ -41,7 +41,8 @@ class ExamplesTest(unittest.TestCase):
                 self.assertTrue(any(item["id"] != "root" for item in update["components"]))
 
         readme = (EXAMPLES / "README.md").read_text()
-        self.assertIn("0.3.6", (ROOT / "README.md").read_text())
+        version = json.loads((ROOT / "plugins/visualise/.claude-plugin/plugin.json").read_text())["version"]
+        self.assertIn(f"# Visualise {version}", (ROOT / "README.md").read_text())
         self.assertTrue((EXAMPLES / "agent-task-tracker-progress-update.json").is_file())
         for filename in expected:
             self.assertIn(filename, readme)

@@ -11,7 +11,7 @@ class PackagingTest(unittest.TestCase):
         plugin=ROOT/'plugins/visualise'
         codex=json.loads((plugin/'.codex-plugin/plugin.json').read_text())
         claude=json.loads((plugin/'.claude-plugin/plugin.json').read_text())
-        self.assertEqual(codex['version'],'0.3.7'); self.assertEqual(claude['version'],'0.3.7')
+        self.assertEqual(codex['version'],'0.3.8'); self.assertEqual(claude['version'],'0.3.8')
         self.assertEqual(codex['skills'],'./skills/')
         self.assertEqual(codex_market['plugins'][0]['source']['path'],'./plugins/visualise')
         self.assertEqual(claude_market['plugins'][0]['source'],'./plugins/visualise')

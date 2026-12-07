@@ -1,4 +1,4 @@
-# Visualise 0.3.7
+# Visualise 0.3.8
 
 [![scuffmark](https://scuffmark.facets.cloud/badge/visualise-live-interactive-pages-for-claude-code-and-codex.svg)](https://scuffmark.facets.cloud/c/visualise-live-interactive-pages-for-claude-code-and-codex)
 

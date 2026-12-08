@@ -1,0 +1,7 @@
+[
+  {"version":"1.0","updateComponents":{"surfaceId":"service-dashboard","components":[
+    {"id":"root","component":"Column","children":["heading","metrics","views"]},
+    {"id":"decision-tile","component":"GridItem","span":4,"border":true,"radius":"lg","padding":3,"gap":2,"children":["decision-title","decision","retry-detail"]},
+    {"id":"retry-detail","component":"KeyValueList","items":[{"label":"Observed","value":"14 retries per 1,000 attempts"},{"label":"Usual rate","value":"2 retries per 1,000 attempts"},{"label":"Resume when","value":"Below 5 per 1,000 for 15 minutes"}]}
+  ]}}
+]

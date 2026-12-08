@@ -20,13 +20,13 @@ class SkillTest(unittest.TestCase):
         for phrase in ('shared screen', 'explores and steers', 'answer by updating it',
                        'Explain more', 'Dive deeper', 'Show example', 'Compare with',
                        'Why?', 'What if', 'reusing its component IDs',
-                       'Put parallel options, phases, test cases, or repo areas in Tabs rather than separate stacked sections.',
+                       'Put parallel options, phases, test cases, or repo areas in Tabs, each with its own Grid.',
                        'stage long forms in steps'):
             self.assertIn(phrase, text)
         snippets = text.split('```json\n')
         example = json.loads(snippets[2].split('\n```', 1)[0])[0]['updateComponents']['components']
         actions = [c for c in example if c.get('component') == 'Button' and c.get('onClick')]
-        self.assertTrue(actions, 'worked section example must end with an action row')
+        self.assertTrue(actions, 'worked tile example must end with an action row')
         self.assertTrue(any(c.get('label') == 'Explain more' for c in actions))
         by_id = {c['id']: c for c in example}
         self.assertTrue(any(c.get('component') == 'Row' and
@@ -64,35 +64,42 @@ class SkillTest(unittest.TestCase):
         self.assertLess(len(skeleton.splitlines()), 15)
         self.assertIn('createSurface', operations[0])
         components = operations[1]['updateComponents']['components']
-        by_id = {component['id']: component for component in components}
-        self.assertEqual(by_id['root']['component'], 'Column')
-        self.assertTrue(any(c['component'] == 'Heading' for c in components))
-        sections = [c for c in components if c['component'] == 'Section']
-        self.assertTrue(sections, 'first push should create named section containers')
-        self.assertTrue(any(child not in by_id for section in sections
-                            for child in section.get('children', [])),
-                        'first push should allow pending section content')
         self.assertFalse(any(c['component'] == 'A2UIFrame' for c in components))
         update = json.loads(snippets[2].split('\n```', 1)[0])
         update_components = update[0]['updateComponents']['components']
         self.assertTrue(any(c['component'] in ('StatGroup', 'ComparisonTable')
                             for c in update_components),
-                        'section update must add real answer content')
+                        'tile update must add real answer content')
         self.assertTrue(any(c['component'] == 'Button' and c.get('onClick')
                             for c in update_components),
-                        'section update must include a drill-down action')
+                        'tile update must include a drill-down action')
         self.assertIn('Within the first few tool calls, adapt this skeleton', text)
         self.assertIn('Do not write `A2UIFrame`; it is reserved for the daemon.', text)
-        self.assertIn('Before starting `a2ui wait`, fill every section, confirm `pending` is empty, and make the main answer visible.', text)
+        self.assertIn('Before starting `a2ui wait`, fill every tile, confirm `pending` is empty, and make the main answer visible.', text)
 
-    def test_section_example_has_visual_widgets(self):
+    def test_inline_skeleton_uses_bordered_dashboard_tiles(self):
+        text = (SKILL / 'SKILL.md').read_text()
+        skeleton = json.loads(re.findall(r'```json\n(.*?)\n```', text, re.S)[0])
+        components = {c['id']: c for c in skeleton[1]['updateComponents']['components']}
+        heading, metrics, grid = (components[child] for child in components['root']['children'])
+        self.assertEqual(heading['component'], 'Heading')
+        self.assertEqual(metrics['component'], 'StatGroup')
+        self.assertEqual(grid['component'], 'Grid')
+        self.assertEqual(grid['columns'], 'repeat(12, minmax(0, 1fr))')
+        self.assertGreaterEqual(len(grid['children']), 2)
+        for child in grid['children']:
+            tile = components[child]
+            self.assertEqual(tile['component'], 'GridItem')
+            self.assertTrue(tile['border'])
+            self.assertTrue(any(content not in components for content in tile['children']))
+
+    def test_tile_example_has_visual_widgets(self):
         text = (SKILL / 'SKILL.md').read_text()
         snippets = text.split('```json\n')
         components = json.loads(snippets[2].split('\n```', 1)[0])[0]['updateComponents']['components']
         by_id = {c['id']: c for c in components}
-        self.assertEqual(by_id['section-content']['component'], 'Column')
+        self.assertEqual(by_id['decision-content']['component'], 'Column')
         self.assertTrue(any(c['component'] in ('Chart', 'ComparisonTable') for c in components))
-        self.assertTrue(any(c['component'] == 'StatGroup' for c in components))
 
     def test_compact_signatures_show_object_array_items(self):
         reference = (SKILL / 'references/components.md').read_text()

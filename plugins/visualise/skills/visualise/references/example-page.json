@@ -1,9 +1,13 @@
 [
   {"version":"1.0","createSurface":{"surfaceId":"plans","catalogId":"https://facets.cloud/a2ui/catalogs/visualise/v1"}},
   {"version":"1.0","updateComponents":{"surfaceId":"plans","components":[
-    {"id":"root","component":"Column","children":["heading","comparison-section","actions-section"]},
+    {"id":"root","component":"Column","children":["heading","metrics","dashboard"]},
     {"id":"heading","component":"Heading","text":"Choose a plan"},
-    {"id":"comparison-section","component":"Section","title":"Comparison","children":["comparison"]},
-    {"id":"actions-section","component":"Section","title":"Choose","children":["actions"]}
+    {"id":"metrics","component":"StatGroup","items":[{"label":"Plans","value":2}]},
+    {"id":"dashboard","component":"Grid","columns":"repeat(12, minmax(0, 1fr))","gap":3,"children":["actions-tile","comparison-tile"]},
+    {"id":"actions-tile","component":"GridItem","span":4,"border":true,"radius":"lg","padding":3,"children":["actions-title","actions"]},
+    {"id":"actions-title","component":"Caption","text":"Choose a plan"},
+    {"id":"comparison-tile","component":"GridItem","span":8,"border":true,"radius":"lg","padding":3,"children":["comparison-title","comparison"]},
+    {"id":"comparison-title","component":"Caption","text":"Comparison"}
   ]}}
 ]

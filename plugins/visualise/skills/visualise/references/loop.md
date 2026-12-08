@@ -1,6 +1,6 @@
 # Background loop and Codex sandbox
 
-Run one background wait per surface using the harness's background command facility. Save the returned `last` sequence and pass it to the next `a2ui wait <id> --after <last> --json`; exit 2 means timeout and can be retried. For `--after`, use only `last` from the previous wait, or `waitAfter` from push/update; never use `opsFrom`. Do not run concurrent waiters for the same surface.
+Fill each dashboard tile in its own update. Once `pending` is empty and the main answer is visible, run one background wait per surface using the harness's background command facility. Save the returned `last` sequence and pass it to the next `a2ui wait <id> --after <last> --json`; exit 2 means timeout and can be retried. For `--after`, use only `last` from the previous wait, or `waitAfter` from push/update; never use `opsFrom`. Do not run concurrent waiters for the same surface.
 
 In Codex CLI 0.173.0 on macOS, read-only and default workspace-write block loopback TCP. Use workspace-write with `-c sandbox_workspace_write.network_access=true`, and set `A2UI_HOME` to a directory inside the workspace or add the home state directory as a writable root. Danger-full-access also works. These permissions allow broader networking; use the mode authorized for the session. The probe observed that a double-forked daemon survived across commands; plain nohup did not. Actual daemon lifecycle and browser access depend on the installed binary and host. If localhost is blocked, stop and explain the required configuration rather than repeatedly retrying.
 

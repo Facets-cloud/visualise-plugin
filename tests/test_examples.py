@@ -19,6 +19,7 @@ class ExamplesTest(unittest.TestCase):
             "pick-approach.json": {"ComparisonTable", "Diagram", "Button"},
             "pr-review.json": {"DataTable", "Diagram", "CheckBox"},
             "oauth-explainer.json": {"Diagram", "Timeline"},
+            "service-dashboard.json": {"StatGroup", "Tabs", "Grid", "GridItem", "Button"},
         }
         for filename, required in expected.items():
             with self.subTest(filename=filename):

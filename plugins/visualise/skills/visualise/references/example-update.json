@@ -1,7 +1,5 @@
 [
   {"version":"1.0","updateComponents":{"surfaceId":"plans","components":[
-    {"id":"root","component":"Column","children":["heading","selection"]},
-    {"id":"heading","component":"Heading","text":"Plan A selected"},
-    {"id":"selection","component":"Callout","title":"Plan A selected","text":"We'll develop the smaller scope first."}
+    {"id":"actions","component":"Callout","title":"Plan A selected","text":"We'll develop the smaller scope first."}
   ]}}
 ]

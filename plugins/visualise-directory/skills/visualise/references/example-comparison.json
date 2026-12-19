@@ -1,0 +1,5 @@
+[
+  {"version":"1.0","updateComponents":{"surfaceId":"plans","components":[
+    {"id":"comparison","component":"ComparisonTable","options":["Plan A","Plan B"],"rows":[{"feature":"Start","values":["Sooner","Later"]},{"feature":"Scope","values":["Smaller","Larger"]}]}
+  ]}}
+]

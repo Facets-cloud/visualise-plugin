@@ -21,7 +21,7 @@ class PackagingTest(unittest.TestCase):
 class DirectoryPackagingTest(unittest.TestCase):
     plugin = ROOT / 'plugins/visualise-directory'
 
-    def test_directory_plugin_has_no_launcher_or_fetch_instructions(self):
+    def test_directory_plugin_setup_policy(self):
         skills = self.plugin / 'skills'
         self.assertTrue(skills.is_dir())
         self.assertFalse((self.plugin / 'bin').exists())
@@ -31,10 +31,23 @@ class DirectoryPackagingTest(unittest.TestCase):
                 with self.subTest(path=path):
                     self.assertNotRegex(path.read_text(), r'\b(?:curl|wget|download)\b|bin/a2ui')
 
-    def test_directory_skill_stops_when_a2ui_is_missing(self):
+        for path in skills.rglob('*.md'):
+            with self.subTest(path=path):
+                self.assertNotRegex(
+                    path.read_text(),
+                    r'(?i)releases/(?:download|tag)|network_access|danger-full-access|'
+                    r'workspace-write|writable root|sandbox (?:details|requirements)',
+                )
+
+        readme = (self.plugin / 'README.md').read_text()
+        self.assertIn('v0.3.9', readme)
+        for asset in ('darwin-arm64', 'darwin-amd64', 'linux-arm64', 'linux-amd64'):
+            with self.subTest(asset=asset):
+                self.assertRegex(readme, rf'`a2ui-{asset}` \| `[0-9a-f]{{64}}`')
+
         skill = self.plugin / 'skills/visualise/SKILL.md'
         self.assertTrue(skill.is_file())
         setup = skill.read_text().split('## First: push the skeleton', 1)[0]
         self.assertIn('command -v a2ui', setup)
-        self.assertIn('https://github.com/Facets-cloud/visualise-plugin/releases', setup)
+        self.assertIn('README', setup)
         self.assertIn('stop', setup)
